@@ -18,8 +18,8 @@ import me.magnum.melonds.common.uridelegates.UriHandler
 import me.magnum.melonds.domain.repositories.SettingsRepository
 import me.magnum.melonds.migrations.Migrator
 import me.magnum.melonds.ui.KoreanAppLanguage
-import me.magnum.melonds.playdock.SwitchSupport
-import org.yuzu.yuzu_emu.YuzuApplication
+import me.magnum.melonds.playdock.CoreRegistry
+import me.magnum.melonds.playdock.SystemType
 import javax.inject.Inject
 
 @HiltAndroidApp
@@ -35,6 +35,7 @@ class MelonDSApplication : Application(), Configuration.Provider {
     @Inject lateinit var settingsRepository: SettingsRepository
     @Inject lateinit var migrator: Migrator
     @Inject lateinit var uriHandler: UriHandler
+    @Inject internal lateinit var cores: CoreRegistry
 
     override fun attachBaseContext(base: Context) {
         super.attachBaseContext(KoreanAppLanguage.wrapContext(base))
@@ -44,16 +45,12 @@ class MelonDSApplication : Application(), Configuration.Provider {
         super.onCreate()
         if (Build.VERSION.SDK_INT >= 28) {
             val process = getProcessName()
-            if (process == "$packageName:eden") {
-                if (SwitchSupport.reason(this) == null) YuzuApplication.initialize(this)
-                return
-            }
-            if (process == "$packageName:ppsspp") return
+            if (process.startsWith("$packageName:") && cores.initializeProcess(this, process.substringAfter(':'))) return
         }
         KoreanAppLanguage.apply(this)
         createNotificationChannels()
         applyTheme()
-        performMigrations()
+        if (cores[SystemType.DS] != null) performMigrations()
     }
 
     @Synchronized

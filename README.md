@@ -36,4 +36,6 @@ JDK 21, Python 3.12, Android 플랫폼 37.0 및 Build Tools 37.0.0, CMake 3.22.1
 
 개발 서명 키는 빌드 시 `.build/android-user/debug.keystore`에 생성됩니다. 같은 설치를 업데이트하려면 해당 키를 유지해야 합니다. 대응 소스 ZIP에는 개발 키가 포함되지 않습니다.
 
+[코어별 개발 가이드](docs/development.md)에서 NDS·Game Boy·PSP·Switch 전용 빌드, 수정 시작점과 부분 체크아웃 방법을 확인할 수 있습니다.
+
 [코어 버전·출처·라이선스](docs/sources.md) · [검증 결과](docs/verification.md)

@@ -11,6 +11,12 @@ plugins {
     alias(libs.plugins.room)
 }
 
+val coreProfile = providers.gradleProperty("playdock.core").orElse("all").get()
+val coreSourceSets = linkedMapOf("nds" to "coreNds", "gameboy" to "coreGameBoy", "psp" to "corePsp", "switch" to "coreSwitch")
+val selectedCores = if (coreProfile == "all") coreSourceSets.keys else setOf(coreProfile)
+val buildsNativeFrontend = "nds" in selectedCores || "gameboy" in selectedCores
+if (coreProfile != "all") layout.buildDirectory.set(layout.projectDirectory.dir("build/core-$coreProfile"))
+
 android {
     signingConfigs {
         create("release") {
@@ -27,9 +33,20 @@ android {
 
     namespace = "me.magnum.melonds"
     compileSdk = AppConfig.compileSdkVersion
-    ndkVersion = AppConfig.ndkVersion
+    if (buildsNativeFrontend) ndkVersion = AppConfig.ndkVersion
     defaultConfig {
         applicationId = "dev.playdock"
+        if (coreProfile != "all") {
+            applicationIdSuffix = ".$coreProfile"
+            versionNameSuffix = " ($coreProfile)"
+        }
+        manifestPlaceholders["playDockLabel"] = when (coreProfile) {
+            "nds" -> "play-dock · DS Dev"
+            "gameboy" -> "play-dock · Game Boy Dev"
+            "psp" -> "play-dock · PSP Dev"
+            "switch" -> "play-dock · Switch Dev"
+            else -> "play-dock"
+        }
         minSdk = AppConfig.minSdkVersion
         targetSdk = AppConfig.targetSdkVersion
         versionCode = 7
@@ -43,9 +60,13 @@ android {
             }
             abiFilters.addAll(targetAbis)
         }
-        externalNativeBuild {
-            cmake {
-                cppFlags("-std=c++17 -Wno-write-strings")
+        if (buildsNativeFrontend) {
+            externalNativeBuild {
+                cmake {
+                    cppFlags("-std=c++17 -Wno-write-strings")
+                    arguments("-DPLAYDOCK_NDS=${if ("nds" in selectedCores) "ON" else "OFF"}",
+                        "-DPLAYDOCK_GAMEBOY=${if ("gameboy" in selectedCores) "ON" else "OFF"}")
+                }
             }
         }
     }
@@ -88,19 +109,24 @@ android {
             versionNameSuffix = " (NIGHTLY)"
         }
     }
-    externalNativeBuild {
-        cmake {
-            path = file("CMakeLists.txt")
-            version = "3.22.1"
+    if (buildsNativeFrontend) {
+        externalNativeBuild {
+            cmake {
+                path = file("CMakeLists.txt")
+                version = "3.22.1"
+                if (coreProfile != "all") buildStagingDirectory = file("../../.build/app-cmake/$coreProfile")
+            }
         }
     }
     sourceSets {
         getByName("main") {
-            java.directories.add("../../vendor/ppsspp/android/src")
-            java.directories.add("../../vendor/ppsspp-android/src")
-            assets.directories.add("../../vendor/ppsspp/assets")
-            jniLibs.directories.add("../../.build/ppsspp-jni")
-            jniLibs.directories.add("../../.build/eden-jni/lib")
+            if ("psp" in selectedCores) {
+                java.directories.add("../../vendor/ppsspp/android/src")
+                java.directories.add("../../vendor/ppsspp-android/src")
+                assets.directories.add("../../vendor/ppsspp/assets")
+                jniLibs.directories.add("../../.build/ppsspp-jni")
+            }
+            if ("switch" in selectedCores) jniLibs.directories.add("../../.build/eden-jni/lib")
         }
         // Adds exported schema location as test app assets.
         getByName("androidTest").assets.directories += "$projectDir/schemas"
@@ -108,6 +134,16 @@ android {
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_21
         targetCompatibility = JavaVersion.VERSION_21
+    }
+}
+
+androidComponents {
+    onVariants { variant ->
+        selectedCores.forEach { core ->
+            val coreDirectory = "src/${coreSourceSets.getValue(core)}"
+            checkNotNull(variant.sources.kotlin).addStaticSourceDirectory("$coreDirectory/java")
+            variant.sources.manifests.addStaticManifestFile("$coreDirectory/AndroidManifest.xml")
+        }
     }
 }
 
@@ -123,8 +159,8 @@ room {
 }
 
 dependencies {
-    implementation(projects.eden)
-    implementation(files("../../vendor/ppsspp-android/libs/protobuf-javalite-4.33.5.jar"))
+    if ("switch" in selectedCores) implementation(project(":eden"))
+    if ("psp" in selectedCores) implementation(files("../../vendor/ppsspp-android/libs/protobuf-javalite-4.33.5.jar"))
     implementation(projects.masterswitch)
     implementation(projects.rcheevosApi)
     implementation(projects.common)

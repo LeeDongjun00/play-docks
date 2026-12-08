@@ -23,7 +23,7 @@ internal data class GameListItem(val game: LibraryGame, val favorite: Boolean, v
 
 internal class GameListAdapter(
     private val scope: CoroutineScope,
-    private val artworkLoader: GameArtwork.Loader,
+    private val artworkLoader: GameArtwork,
     private val onPlay: (LibraryGame) -> Unit,
     private val onDetails: (LibraryGame) -> Unit,
 ) : RecyclerView.Adapter<GameListAdapter.Holder>() {
@@ -162,7 +162,7 @@ internal class GameListAdapter(
         private fun loadIcon(game: LibraryGame) {
             recycle()
             artwork.setImageResource(R.drawable.ic_play_dock_cartridge)
-            if (!GameArtwork.supports(game.type, game.name)) return
+            if (!artworkLoader.supports(game)) return
             iconJob = scope.launch {
                 artworkLoader.load(game)?.let { showIcon(it, pixelArt = game.type == SystemType.DS) }
             }

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <application>
+        <activity android:name="org.ppsspp.ppsspp.PpssppActivity"
+            android:process=":ppsspp"
+            android:screenOrientation="sensorLandscape"
+            android:configChanges="locale|keyboard|keyboardHidden|navigation|uiMode|orientation|screenSize|screenLayout|smallestScreenSize"
+            android:theme="@style/PlayDockPspTheme"
+            android:exported="false" />
+        <activity android:name="org.ppsspp.ppsspp.ImageResultProxyActivity"
+            android:process=":ppsspp"
+            android:theme="@style/PlayDockPspProxyTheme"
+            android:exported="false" />
+        <activity android:name="org.ppsspp.ppsspp.DocumentResultProxyActivity"
+            android:process=":ppsspp"
+            android:theme="@style/PlayDockPspProxyTheme"
+            android:exported="false" />
+    </application>
+</manifest>

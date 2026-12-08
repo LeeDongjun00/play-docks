@@ -6,7 +6,7 @@ from tempfile import NamedTemporaryFile
 from zipfile import ZipFile, ZIP_DEFLATED
 
 ROOT = Path(__file__).resolve().parents[1]
-ROOT_ENTRIES = (".gitignore", "README.md", "android", "docs", "scripts", "vendor")
+ROOT_ENTRIES = (".gitignore", "AGENTS.md", "README.md", "android", "docs", "scripts", "vendor")
 GENERATED = {".git", ".gradle", ".kotlin", ".cxx", "__pycache__", "node_modules"}
 EXCLUDED_SUFFIXES = {".apk", ".apks", ".keystore", ".jks", ".p12", ".pfx", ".pem", ".key", ".nsp", ".xci"}
 

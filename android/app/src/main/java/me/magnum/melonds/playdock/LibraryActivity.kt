@@ -34,19 +34,19 @@ import androidx.preference.PreferenceManager
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.ItemTouchHelper
 import androidx.recyclerview.widget.RecyclerView
+import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
-import me.magnum.melonds.MelonDSApplication
 import me.magnum.melonds.R
-import me.magnum.melonds.ui.emulator.EmulatorActivity
-import me.magnum.melonds.ui.romlist.RomListActivity
-import me.magnum.melonds.ui.settings.SettingsActivity
 import java.util.concurrent.Executors
+import javax.inject.Inject
 
+@AndroidEntryPoint
 class LibraryActivity : AppCompatActivity() {
+    @Inject internal lateinit var cores: CoreRegistry
     private val writeExecutor = Executors.newSingleThreadExecutor()
     private val preferences by lazy { getSharedPreferences("playdock", MODE_PRIVATE) }
-    private val scanner by lazy { LibraryScanner(applicationContext, preferences) }
+    private val scanner by lazy { LibraryScanner(applicationContext, preferences, cores.systems.toSet()) }
     private val gameOrder by lazy { GameOrder(preferences) }
     private var allGames = emptyList<LibraryGame>()
     private var selectedSystem: SystemType? = null
@@ -74,7 +74,7 @@ class LibraryActivity : AppCompatActivity() {
     private lateinit var filters: LibraryFilters
     private lateinit var gameGrid: RecyclerView
     private val gameAdapter by lazy {
-        GameListAdapter(lifecycleScope, GameArtwork.Loader(this), ::launch, ::details)
+        GameListAdapter(lifecycleScope, GameArtwork(this, cores), ::launch, ::details)
     }
     private val homeBackdrop by lazy { HomeBackdrop(resources.displayMetrics.density) }
     private val gamesBackdrop by lazy {
@@ -97,14 +97,10 @@ class LibraryActivity : AppCompatActivity() {
         }
     }
     private val gbaBiosPicker = registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
-        if (uri != null) {
+        val core = cores[SystemType.GBA]
+        if (uri != null && core != null) {
             writeExecutor.execute {
-                val result = runCatching {
-                    val output = java.io.ByteArrayOutputStream()
-                    GameFiles.open(this, uri).use { GameFiles.transfer(it, output, 16 * 1024) }
-                    require(output.size() == 16 * 1024) { "GBA BIOS는 16 KiB 파일이어야 합니다." }
-                    GameFiles.write(java.io.File(filesDir, "cores/mgba/bios/gba_bios.bin"), output.toByteArray())
-                }
+                val result = runCatching { core.importBios(this, uri) }
                 runOnUiThread {
                     if (!isDestroyed) toast(result.exceptionOrNull()?.message ?: "다음 GBA 실행부터 BIOS를 사용합니다.")
                 }
@@ -114,28 +110,11 @@ class LibraryActivity : AppCompatActivity() {
     private val savePicker = registerForActivityResult(ActivityResultContracts.OpenDocument()) { source ->
         val game = pendingSaveImport
         pendingSaveImport = null
-        val type = game?.type
-        if (source != null && game != null && type != null) {
+        val core = cores[game?.type]
+        if (source != null && game != null && core?.supportsSaveImport == true) {
             importingSave = true
             writeExecutor.execute {
-                val result = runCatching {
-                    val files = if (type.gameBoy) GameFiles.gameBoy(this, game.uri, game.entry, type) else null
-                    try {
-                        val target = files?.save() ?: java.io.File(
-                            GameFiles.dsDirectory(this, game.uri, states = false),
-                            "battery.sav"
-                        )
-                        if (target.exists()) error("이 게임에는 이미 저장 데이터가 있습니다.")
-                        val content = java.io.ByteArrayOutputStream()
-                        val limit = if (type == SystemType.DS) 16 * 1024 * 1024 else 512 * 1024
-                        GameFiles.open(this, source).use { GameFiles.transfer(it, content, limit) }
-                        require(content.size() > 0) { "저장 파일이 비어 있습니다." }
-                        GameFiles.write(target, content.toByteArray())
-                        if (type == SystemType.DS) GameFiles.markManagedDs(this, game.uri)
-                    } finally {
-                        files?.rom?.delete()
-                    }
-                }
+                val result = runCatching { core.importSave(this, game, source) }
                 runOnUiThread {
                     importingSave = false
                     if (!isDestroyed) toast(result.exceptionOrNull()?.message ?: "게임 저장을 가져왔습니다.")
@@ -149,7 +128,7 @@ class LibraryActivity : AppCompatActivity() {
         WindowCompat.setDecorFitsSystemWindows(window, false)
         window.statusBarColor = Color.TRANSPARENT
         window.navigationBarColor = Color.TRANSPARENT
-        selectedSystem = SystemType.entries.firstOrNull { it.name == savedInstanceState?.getString("console") }
+        selectedSystem = cores.systems.firstOrNull { it.name == savedInstanceState?.getString("console") }
         needsPlatform = savedInstanceState?.getBoolean("needsPlatform") == true
         val savedFilter = savedInstanceState?.getString("listFilter")
         listFilter = GameFilter.entries.firstOrNull { it.name == savedFilter || it.title == savedFilter } ?: GameFilter.ALL
@@ -181,7 +160,8 @@ class LibraryActivity : AppCompatActivity() {
 
     private fun buildConsolesPage() = FrameLayout(this).apply {
         isFocusableInTouchMode = true
-        shelf = ConsoleShelf(context) { system -> selectConsole(system) }.apply { id = R.id.play_dock_console_shelf }
+        shelf = ConsoleShelf(context, cores.systems) { system -> selectConsole(system) }
+            .apply { id = R.id.play_dock_console_shelf }
         addView(shelf, FrameLayout.LayoutParams(-1, -2, Gravity.CENTER))
 
         val settings = libraryIconButton(R.drawable.ic_play_dock_settings).apply {
@@ -386,7 +366,7 @@ class LibraryActivity : AppCompatActivity() {
             GameFilter.ALL -> games
         }
         val items = games.map { game ->
-            GameListItem(game, preferences.getBoolean("favorite:" + game.id, false), game.launchBlockedReason(this))
+            GameListItem(game, preferences.getBoolean("favorite:" + game.id, false), launchBlockedReason(game))
         }
         gameAdapter.submitList(items) {
             if (resetGameScroll && items.isNotEmpty()) {
@@ -405,9 +385,9 @@ class LibraryActivity : AppCompatActivity() {
     }
 
     private fun details(game: LibraryGame) {
-        val type = game.type
+        val core = cores[game.type]
         val options = mutableListOf<Pair<String, () -> Unit>>()
-        if (game.launchBlockedReason(this) == null) options += "실행" to { launch(game) }
+        if (launchBlockedReason(game) == null) options += "실행" to { launch(game) }
         if (game.canChoosePsp) {
             options += "PSP로 지정" to {
                 preferences.edit().putString("platform:" + game.uri, "PSP").apply()
@@ -419,7 +399,7 @@ class LibraryActivity : AppCompatActivity() {
             preferences.edit().putBoolean("favorite:" + game.id, !favorite).apply()
             render()
         }
-        if (type?.gameBoy == true || type == SystemType.DS) options += "게임 저장 가져오기" to {
+        if (core?.supportsSaveImport == true) options += "게임 저장 가져오기" to {
             pendingSaveImport = game
             savePicker.launch(arrayOf("*/*"))
         }
@@ -429,31 +409,24 @@ class LibraryActivity : AppCompatActivity() {
             .show()
     }
 
+    private fun launchBlockedReason(game: LibraryGame): String? {
+        if (game.type == null) return "기종 확인 필요"
+        val core = cores[game.type] ?: return "이 빌드에서 지원하지 않는 기종입니다."
+        return core.blockedReason(this)
+    }
+
     private fun launch(game: LibraryGame) {
-        val type = game.type ?: return
+        val core = cores[game.type] ?: return
         if (importingSave) {
             toast("저장 데이터를 가져오는 중입니다.")
             return
         }
-        val intent = when {
-            type.gameBoy -> Intent(this, GameBoyActivity::class.java).apply {
-                putExtra("name", game.name)
-                putExtra("type", type.name)
-                putExtra("entry", game.entry)
-            }
-            type == SystemType.DS -> Intent(this, EmulatorActivity::class.java).apply {
-                GameFiles.markManagedDs(this@LibraryActivity, game.uri)
-                (application as MelonDSApplication).initializeCore()
-                putExtra("playdock.library", true)
-            }
-            type == SystemType.PSP -> Intent().setClassName(packageName, "org.ppsspp.ppsspp.PpssppActivity")
-            else -> Intent(this, org.yuzu.yuzu_emu.activities.EmulationActivity::class.java)
-                .setAction(Intent.ACTION_VIEW)
-        }.apply {
-            data = game.uri
-            addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-        }
+        core.blockedReason(this)?.let { toast(it); return }
         try {
+            val intent = core.launch(this, game).apply {
+                data = game.uri
+                addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+            }
             startActivity(intent)
             preferences.edit().putLong("recent:" + game.id, System.currentTimeMillis()).apply()
         } catch (_: android.content.ActivityNotFoundException) {
@@ -469,6 +442,10 @@ class LibraryActivity : AppCompatActivity() {
             inflate(R.menu.play_dock_settings)
             MenuCompat.setGroupDividerEnabled(menu, true)
             menu.findItem(R.id.play_dock_unknown).isVisible = allGames.any { it.type == null }
+            menu.findItem(R.id.play_dock_ds_settings).isVisible = cores[SystemType.DS] != null
+            menu.findItem(R.id.play_dock_ds_library).isVisible = cores[SystemType.DS] != null
+            menu.findItem(R.id.play_dock_gba_bios).isVisible = cores[SystemType.GBA] != null
+            menu.findItem(R.id.play_dock_switch).isVisible = cores[SystemType.SWITCH] != null
             setOnMenuItemClickListener { handleSettingsItem(it.itemId) }
             show()
         }
@@ -489,18 +466,11 @@ class LibraryActivity : AppCompatActivity() {
                             .putInt("input_touch_haptic_feedback_strength", slider.progress).apply()
                     }.setNegativeButton("취소", null).show()
             }
-            R.id.play_dock_ds_settings, R.id.play_dock_ds_library -> {
-                (application as MelonDSApplication).initializeCore()
-                val screen = if (id == R.id.play_dock_ds_settings) SettingsActivity::class.java else RomListActivity::class.java
-                startActivity(Intent(this, screen))
-            }
+            R.id.play_dock_ds_settings -> openCoreScreen(SystemType.DS) { it.settings(this) }
+            R.id.play_dock_ds_library -> openCoreScreen(SystemType.DS) { it.library(this) }
             R.id.play_dock_sources -> sources()
             R.id.play_dock_licenses -> licenses()
-            R.id.play_dock_switch -> {
-                val reason = SwitchSupport.reason(this)
-                if (reason == null) startActivity(Intent(this, org.yuzu.yuzu_emu.ui.main.MainActivity::class.java))
-                else toast(reason)
-            }
+            R.id.play_dock_switch -> openCoreScreen(SystemType.SWITCH) { it.settings(this) }
             R.id.play_dock_gba_bios -> gbaBiosPicker.launch(arrayOf("*/*"))
             R.id.play_dock_unknown -> selectConsole(null, pending = true)
             R.id.play_dock_add_folder -> folderPicker.launch(null)
@@ -508,6 +478,12 @@ class LibraryActivity : AppCompatActivity() {
             else -> return false
         }
         return true
+    }
+
+    private fun openCoreScreen(system: SystemType, screen: (EmulatorCore) -> Intent?) {
+        val core = cores[system] ?: return
+        val reason = core.blockedReason(this)
+        if (reason != null) toast(reason) else screen(core)?.let(::startActivity)
     }
 
     private fun licenses() {

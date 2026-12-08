@@ -20,8 +20,13 @@ dependencyResolutionManagement {
 enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
 rootProject.name = "play-dock"
 
+val coreProfile = providers.gradleProperty("playdock.core").orElse("all").get()
+require(coreProfile in setOf("all", "nds", "gameboy", "psp", "switch")) {
+    "Invalid playdock.core '$coreProfile'. Use all, nds, gameboy, psp, or switch."
+}
+
 include(":app")
 include(":common")
 include(":masterswitch")
 include(":rcheevos-api")
-include(":eden")
+if (coreProfile == "all" || coreProfile == "switch") include(":eden")

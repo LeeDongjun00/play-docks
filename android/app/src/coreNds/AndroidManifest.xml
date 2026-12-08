@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <application>
+        <activity android:screenOrientation="sensorLandscape"
+            android:name=".ui.romlist.RomListActivity"
+            android:theme="@style/SplashTheme"
+            android:launchMode="singleTop"
+            android:exported="false" />
+        <activity android:screenOrientation="sensorLandscape"
+            android:name=".ui.romdetails.RomDetailsActivity"
+            android:parentActivityName=".ui.romlist.RomListActivity"
+            android:exported="false">
+        </activity>
+        <activity android:screenOrientation="sensorLandscape"
+            android:name=".ui.emulator.EmulatorActivity"
+            android:theme="@style/EmulatorTheme"
+            android:configChanges="keyboardHidden|orientation|screenSize|screenLayout|smallestScreenSize|keyboard|uiMode"
+            android:launchMode="singleTask"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="${applicationId}.LAUNCH_ROM" />
+                <action android:name="${applicationId}.LAUNCH_FIRMWARE" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+        <activity android:screenOrientation="sensorLandscape"
+            android:name=".ui.dsiwaremanager.DSiWareManagerActivity"
+            android:label="@string/dsiware_manager"
+            android:parentActivityName=".ui.romlist.RomListActivity"
+            android:exported="false">
+        </activity>
+        <activity android:screenOrientation="sensorLandscape"
+            android:name=".ui.settings.SettingsActivity"
+            android:label="@string/title_activity_settings"
+            android:parentActivityName=".ui.romlist.RomListActivity"
+            android:launchMode="singleTop">
+            <meta-data
+                android:name="android.support.PARENT_ACTIVITY"
+                android:value="me.magnum.melonds.ui.romlist.RomListActivity"/>
+        </activity>
+        <activity android:screenOrientation="sensorLandscape"
+            android:name=".ui.inputsetup.InputSetupActivity"
+            android:label="@string/key_mapping"
+            android:parentActivityName=".ui.settings.SettingsActivity"
+            android:exported="false" >
+        </activity>
+        <activity android:screenOrientation="sensorLandscape"
+            android:name=".ui.shortcutsetup.ShortcutSetupActivity"
+            android:label="@string/rom_shortcut"
+            android:exported="true" >
+            <intent-filter>
+                <action android:name="android.intent.action.CREATE_SHORTCUT" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+        <activity android:screenOrientation="sensorLandscape"
+            android:name=".ui.shortcutsetup.DSFirmwareShortcutSetupActivity"
+            android:label="@string/ds_firmware_shortcut"
+            android:icon="@mipmap/ic_platform_ds"
+            android:exported="true" >
+            <intent-filter>
+                <action android:name="android.intent.action.CREATE_SHORTCUT" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+        <activity android:screenOrientation="sensorLandscape"
+            android:name=".ui.shortcutsetup.DSiFirmwareShortcutSetupActivity"
+            android:label="@string/dsi_firmware_shortcut"
+            android:icon="@mipmap/ic_platform_dsi"
+            android:exported="true" >
+            <intent-filter>
+                <action android:name="android.intent.action.CREATE_SHORTCUT" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+        <activity android:screenOrientation="sensorLandscape"
+            android:name=".ui.cheats.CheatsActivity"
+            android:label="@string/cheats"
+            android:exported="false" >
+        </activity>
+        <activity android:screenOrientation="sensorLandscape"
+            android:name=".ui.layouts.LayoutListActivity"
+            android:label="@string/layouts"
+            android:parentActivityName=".ui.settings.SettingsActivity"
+            android:exported="false">
+        </activity>
+        <activity android:screenOrientation="sensorLandscape"
+            android:name=".ui.layouts.LayoutSelectorActivity"
+            android:label="@string/layouts"
+            android:exported="false">
+        </activity>
+        <activity android:screenOrientation="sensorLandscape"
+            android:name=".ui.layouteditor.LayoutEditorActivity"
+            android:theme="@style/EmulatorTheme"
+            android:label="@string/layout_editor"
+            android:configChanges="keyboardHidden|orientation|screenSize|screenLayout|smallestScreenSize|keyboard|uiMode" >
+        </activity>
+        <activity android:screenOrientation="sensorLandscape"
+            android:name=".ui.backgrounds.BackgroundsActivity"
+            android:label="@string/backgrounds">
+        </activity>
+    </application>
+</manifest>

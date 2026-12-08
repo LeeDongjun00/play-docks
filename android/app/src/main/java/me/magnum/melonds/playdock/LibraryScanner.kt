@@ -21,14 +21,13 @@ internal data class LibraryGame(
 ) {
     val id: String get() = uri.toString() + "|" + entry.orEmpty()
 
-    fun launchBlockedReason(context: Context): String? = when (type) {
-        null -> "기종 확인 필요"
-        SystemType.SWITCH -> SwitchSupport.reason(context)
-        else -> null
-    }
 }
 
-internal class LibraryScanner(private val context: Context, private val preferences: SharedPreferences) {
+internal class LibraryScanner(
+    private val context: Context,
+    private val preferences: SharedPreferences,
+    private val enabledSystems: Set<SystemType>,
+) {
     data class Result(val games: List<LibraryGame>, val warning: String?)
 
     private val dispatcher = Dispatchers.IO.limitedParallelism(1)
@@ -91,20 +90,22 @@ internal class LibraryScanner(private val context: Context, private val preferen
 
     private fun identify(uri: Uri, name: String, registered: Boolean): List<LibraryGame> {
         if (RomHeader.extension(name) == "zip") {
+            if (enabledSystems.none { it.gameBoy }) return emptyList()
             return GameFiles.withZip(context, uri) { zip ->
                 zip.entries().asSequence().take(128).filter { !it.isDirectory && RomHeader.candidate(it.name) }
                     .mapNotNull { entry ->
                         if (entry.size !in 1L..RomHeader.MAX_GAME_BOY_BYTES.toLong()) return@mapNotNull null
                         val type = zip.getInputStream(entry).use { RomHeader.identify(RomHeader.read(it), entry.name) }
-                        if (type?.gameBoy != true) return@mapNotNull null
+                        if (type?.gameBoy != true || type !in enabledSystems) return@mapNotNull null
                         LibraryGame(uri, entry.name.substringAfterLast('/'), type, entry.name)
                     }.toList()
             }
         }
         val header = GameFiles.open(context, uri).use(RomHeader::read)
         val type = RomHeader.identify(header, name)
-        if (type != null) return listOf(LibraryGame(uri, name, type))
+        if (type != null) return if (type in enabledSystems) listOf(LibraryGame(uri, name, type)) else emptyList()
         if (RomHeader.pspChoice(header, name)) {
+            if (SystemType.PSP !in enabledSystems) return emptyList()
             val pspChosen = preferences.getString("platform:$uri", null) == "PSP"
             return listOf(LibraryGame(uri, name, if (pspChosen) SystemType.PSP else null, canChoosePsp = !pspChosen))
         }

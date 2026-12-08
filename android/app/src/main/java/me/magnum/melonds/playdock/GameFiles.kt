@@ -87,11 +87,6 @@ internal object RomHeader {
     }
 }
 
-internal data class GameBoyFiles(val rom: File, val directory: File) {
-    fun save() = File(directory, "battery.sav")
-    fun state(slot: Int) = File(directory, "mgba-0.10.5-slot-$slot.state")
-}
-
 internal object GameFiles {
     private fun ByteArray.hex() = joinToString("") { "%02x".format(it) }
 
@@ -130,32 +125,17 @@ internal object GameFiles {
         }
     }
 
-    fun gameBoy(context: Context, uri: Uri, entryName: String?, type: SystemType): GameBoyFiles {
-        val digest = MessageDigest.getInstance("SHA-256")
-        val temp = File.createTempFile("playdock-", "." + type.name.lowercase(Locale.ROOT), context.cacheDir)
-        try {
-            if (entryName == null) {
-                open(context, uri).use { raw ->
-                    temp.outputStream().use { out -> transfer(raw, out, RomHeader.MAX_GAME_BOY_BYTES, digest) }
-                }
-            } else {
-                withZip(context, uri) { zip ->
-                    val entry = zip.getEntry(entryName)
-                    if (entry == null || entry.isDirectory) throw IOException("압축 항목이 사라졌습니다.")
-                    zip.getInputStream(entry).use { data ->
-                        temp.outputStream().use { out -> transfer(data, out, RomHeader.MAX_GAME_BOY_BYTES, digest) }
-                    }
-                }
-            }
-            if (temp.inputStream().use { RomHeader.identify(RomHeader.read(it), temp.name) } != type) {
-                throw IOException("등록한 기종과 ROM 헤더가 일치하지 않습니다.")
-            }
-            val hash = digest.digest().hex()
-            return GameBoyFiles(temp, File(context.filesDir, "cores/mgba/" + type.name + "/" + hash))
-        } catch (error: Exception) {
-            temp.delete()
-            throw error
-        }
+    fun readBounded(context: Context, uri: Uri, limit: Int): ByteArray {
+        val output = java.io.ByteArrayOutputStream()
+        open(context, uri).use { transfer(it, output, limit) }
+        return output.toByteArray()
+    }
+
+    fun copyNewSave(context: Context, source: Uri, target: File, limit: Int) {
+        if (target.exists()) error("이 게임에는 이미 저장 데이터가 있습니다.")
+        val bytes = readBounded(context, source, limit)
+        require(bytes.isNotEmpty()) { "저장 파일이 비어 있습니다." }
+        write(target, bytes)
     }
 
     fun transfer(input: InputStream, output: java.io.OutputStream, limit: Int, digest: MessageDigest? = null) {
