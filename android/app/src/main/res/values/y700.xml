@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <string name="y700_default_layout_name" translatable="false">default</string>
+    <string name="y700_layout_name">Y700 · Landscape</string>
+    <string name="y700_original_layout">melonDS · Original</string>
+    <string name="y700_screen_gap">Screen gap: %1$d dp</string>
+    <string name="y700_outer_margin">Outer margin: %1$d dp</string>
+    <string name="y700_preset">Screen arrangement</string>
+    <string name="y700_library">Game library</string>
+    <string name="achievement_unlock_error">Error unlocking achievement</string>
+    <string name="leaderboard_submit_error">Error submitting leaderboard entry</string>
+    <string name="server_retry_background">Keep playing while we retry in the background</string>
+    <string name="ds_firmware_shortcut">DS firmware</string>
+    <string name="dsi_firmware_shortcut">DSi firmware</string>
+    <string name="input_return_to_main">Return to main screen</string>
+    <string name="performance_diagnostics_waiting">Speed diagnostics: measuring…</string>
+    <string name="performance_unlimited">Unlimited</string>
+    <string name="performance_diagnostics">FPS %1$d · actual %2$.2fx · target %3$s FPS\nFast-forward requested %4$s · engine %5$s\nProcessing %6$.2fms · hint %7$.2fms\nLimiter wait %8$.2fms · other %9$.2fms</string>
+    <string name="performance_component_name">Performance info</string>
+    <string name="performance_component_hint">Add Performance info in the layout editor to choose its position, size and opacity.</string>
+    <string name="performance_component_preview">FPS 180 · actual 3.00x · target 180 FPS\nFast-forward requested On · engine On\nProcessing 4.00ms · hint 0.01ms\nLimiter wait 1.50ms · other 0.00ms</string>
+</resources>

@@ -1,0 +1,4 @@
+<resources>
+    <string name="button_haptic_off">0 · 버튼 진동 꺼짐</string>
+    <string name="button_haptic_strength_summary">%1$d / 100 · 0으로 내리면 버튼 진동이 꺼집니다</string>
+</resources>

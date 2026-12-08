@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="action_add_favorite_rom">Tambahkan %1$s ke favorit</string>
+    <string name="action_remove_favorite_rom">Hapus %1$s dari favorit</string>
+</resources>

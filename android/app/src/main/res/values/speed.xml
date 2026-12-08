@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="default_speed_title" translatable="false">기본 배속</string>
+    <string name="default_speed_summary" translatable="false">%1$s배 · 기본 빨리감기 버튼</string>
+    <string name="default_speed_unlimited" translatable="false">무제한</string>
+    <string name="default_speed_help" translatable="false">0.1~100.0배를 0.1 단위로 입력하세요. 기본 빨리감기 버튼에 적용됩니다. 고정 배속 컴포넌트는 이 설정을 변경하지 않습니다.</string>
+    <string name="default_speed_error" translatable="false">0.1~100.0 사이의 값을 0.1 단위로 입력하세요.</string>
+    <string name="input_fast_forward_2x" translatable="false">2배속</string>
+    <string name="input_fast_forward_3x" translatable="false">3배속</string>
+    <string name="input_fast_forward_4x" translatable="false">4배속</string>
+    <string name="input_fast_forward_5x" translatable="false">5배속</string>
+</resources>

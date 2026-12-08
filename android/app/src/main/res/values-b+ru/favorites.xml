@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="action_add_favorite_rom">Добавить %1$s в избранное</string>
+    <string name="action_remove_favorite_rom">Удалить %1$s из избранного</string>
+</resources>

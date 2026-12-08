@@ -1,0 +1,5 @@
+<resources>
+    <style name="SplashTheme" parent="SplashTheme.Api31">
+        <item name="android:windowSplashScreenBehavior">icon_preferred</item>
+    </style>
+</resources>

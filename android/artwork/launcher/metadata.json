@@ -1,0 +1,23 @@
+{
+  "source_redrawn": false,
+  "adaptive_layer_dp": 108,
+  "opaque": true,
+  "original_file": "source.jpg",
+  "circular_mask_safe": true,
+  "original_sha256": "f8c8ea385b4b07aa9a64948f334bac35cd70b34ef6f9c07a856dfcdfb3542a97",
+  "source_fully_preserved": true,
+  "adaptive_visible_dp": 72,
+  "padding_color": "#000000",
+  "visible_source_crop": [
+    -100,
+    -110,
+    1600,
+    1600
+  ],
+  "adaptive_source_crop": [
+    -500,
+    -510,
+    2400,
+    2400
+  ]
+}

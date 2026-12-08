@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="action_add_favorite_rom">Añadir %1$s a favoritos</string>
+    <string name="action_remove_favorite_rom">Quitar %1$s de favoritos</string>
+</resources>

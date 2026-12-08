@@ -1,0 +1,4 @@
+<resources>
+    <string name="button_haptic_off">0 · Getaran tombol nonaktif</string>
+    <string name="button_haptic_strength_summary">%1$d / 100 · Atur ke 0 untuk mematikan getaran tombol</string>
+</resources>

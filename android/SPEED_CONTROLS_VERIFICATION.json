@@ -1,0 +1,34 @@
+{
+  "passed": true,
+  "total": 6,
+  "decimal_targets_checked": 1000,
+  "setter_sha256": "83f0c090e15dca907f2dc41cddb668b7406f0cf18c3b95010ae51774f02366a2",
+  "results": [
+    {
+      "name": "all 0.1 steps from 0.1 to 100.0 produce exact integer FPS targets",
+      "passed": true
+    },
+    {
+      "name": "fixed 2x through 5x bypass the saved 2.5x default",
+      "passed": true
+    },
+    {
+      "name": "configuration updates retain an active fixed speed",
+      "passed": true
+    },
+    {
+      "name": "default button restores decimal saved speed after a preset",
+      "passed": true
+    },
+    {
+      "name": "disabling restores 60FPS and normal performance-hint deadline",
+      "passed": true
+    },
+    {
+      "name": "unlimited default and a fixed preset keep separate limiter modes",
+      "passed": true
+    }
+  ],
+  "adapter": "Actual JNI setter compiled to WebAssembly with recording hint session; configuration replay follows production call",
+  "device_tested": false
+}
