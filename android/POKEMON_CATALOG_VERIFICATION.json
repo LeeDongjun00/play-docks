@@ -1,0 +1,1231 @@
+{
+  "source": "https://gbatemp.net/threads/deadskullzjrs-nds-i-cheat-databases.488711/",
+  "sourceVersion": "2026-10-31",
+  "sourceSha256": "c83b7bf40e6d8f8f483e4236b155a67236abe96de8e15ccd6468d2e46977b94a",
+  "sourceTitles": 319,
+  "matchedGames": 314,
+  "entries": 328831,
+  "sourceEntries": 331826,
+  "families": 24,
+  "koreanGames": 14,
+  "blockedEntries": 197,
+  "collisions": [
+    {
+      "key": "ADAJ-B441AF1C",
+      "titles": [
+        "Pocket Monsters - Diamond (Japan) (Beta) (20060717)",
+        "Pocket Monsters - Diamond (Japan) (Beta) (20060801)"
+      ],
+      "blocked": 171
+    },
+    {
+      "key": "IPKJ-D4D8A3FC",
+      "titles": [
+        "Pocket Monsters - HeartGold (Japan) (Pokemon - Apocalypse Boy (v1.0))",
+        "Pocket Monsters - HeartGold (Japan) (Pokemon - Revelation (v1.0))"
+      ],
+      "blocked": 0
+    },
+    {
+      "key": "CPUE-43545D56",
+      "titles": [
+        "Pokemon - Platinum Version (USA) (Pokemon - Platinum Revamped Version (v1.1))",
+        "Pokemon - Platinum Version (USA) (Pokemon - Prestigious Platinum (Beta v1.1))",
+        "Pokemon - Platinum Version (USA) (Pokemon - Professional Platinum Version (v3.0))"
+      ],
+      "blocked": 0
+    },
+    {
+      "key": "IPGE-FD838152",
+      "titles": [
+        "Pokemon - SoulSilver Version (USA) (Pokemon - Perfect Soul Version (20111130))",
+        "Pokemon - SoulSilver Version (USA) (Pokemon - Super Hard SoulSilver Version (Beta v1.1))"
+      ],
+      "blocked": 0
+    }
+  ],
+  "issues": [
+    {
+      "key": "IRBJ-B39DB08A",
+      "id": "ar-00134",
+      "name": "Obtain Liberty Pass",
+      "issue": "원본 E 블록 데이터 길이가 맞지 않아 실행을 차단했습니다."
+    },
+    {
+      "key": "IRBK-2D0CB8AE",
+      "id": "ar-00145",
+      "name": "Liberty Pass",
+      "issue": "원본 E 블록 데이터 길이가 맞지 않아 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00013",
+      "name": "TM01 Move Modifier Code (Calculator)",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00014",
+      "name": "Trainer and Secret ID Modifier Code (Calculator)",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00016",
+      "name": "Dual-Slot Mode Modifier Code (Calculator)",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00017",
+      "name": "Music Modifier Code (Calculator)",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00018",
+      "name": "Weather Modifier Code (Calculator)",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00019",
+      "name": "Character Sprite Modifier Code (Calculator)",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00020",
+      "name": "Turnback Cave Room Count Code (Calculator)",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00021",
+      "name": "Levitation Code",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00022",
+      "name": "Camera Angle Modifier Code (Calculator)",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00102",
+      "name": "Max/Infinite HP",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00103",
+      "name": "Infinite PP",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00104",
+      "name": "Set Opponent's HP to One",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00107",
+      "name": "Normal",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00108",
+      "name": "Fighting",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00109",
+      "name": "Flying",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00110",
+      "name": "Poison",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00111",
+      "name": "Ground",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00112",
+      "name": "Rock",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00113",
+      "name": "Bug",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00114",
+      "name": "Ghost",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00115",
+      "name": "Steel",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00116",
+      "name": "???",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00117",
+      "name": "Fire",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00118",
+      "name": "Water",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00119",
+      "name": "Grass",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00120",
+      "name": "Electric",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00121",
+      "name": "Psychic",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00122",
+      "name": "Ice",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00123",
+      "name": "Dragon",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00124",
+      "name": "Dark",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00125",
+      "name": "Normal",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00126",
+      "name": "Fighting",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00127",
+      "name": "Flying",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00128",
+      "name": "Poison",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00129",
+      "name": "Ground",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00130",
+      "name": "Rock",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00131",
+      "name": "Bug",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00132",
+      "name": "Ghost",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00133",
+      "name": "Steel",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00134",
+      "name": "???",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00135",
+      "name": "Fire",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00136",
+      "name": "Water",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00137",
+      "name": "Grass",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00138",
+      "name": "Electric",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00139",
+      "name": "Psychic",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00140",
+      "name": "Ice",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00141",
+      "name": "Dragon",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00142",
+      "name": "Dark",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00159",
+      "name": "x2",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00160",
+      "name": "x4",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00161",
+      "name": "x8",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00162",
+      "name": "x16",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00163",
+      "name": "x32",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00164",
+      "name": "x64",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00165",
+      "name": "x128",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00166",
+      "name": "x256",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00167",
+      "name": "x512",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00168",
+      "name": "x1,024",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00169",
+      "name": "x2,048",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00170",
+      "name": "x4,096",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00171",
+      "name": "x8,192",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00172",
+      "name": "x16,384",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00173",
+      "name": "x32,768",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00174",
+      "name": "x65,536",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00301",
+      "name": "Male Lead (Any Female Target) - Shiny Group 1",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00302",
+      "name": "Male Lead (Any Female Target) - Shiny Group 2",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00303",
+      "name": "Male Lead (Any Female Target) - Shiny Group 3",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00304",
+      "name": "Male Lead (Any Female Target) - Shiny Group 4",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00305",
+      "name": "Female Lead (87.5% Male Target) - Shiny Group 1",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00306",
+      "name": "Female Lead (87.5% Male Target) - Shiny Group 2",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00307",
+      "name": "Female Lead (87.5% Male Target) - Shiny Group 3",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00308",
+      "name": "Female Lead (87.5% Male Target) - Shiny Group 4",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00309",
+      "name": "Female Lead (75% Male Target) - Shiny Group 1",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00310",
+      "name": "Female Lead (75% Male Target) - Shiny Group 2",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00311",
+      "name": "Female Lead (75% Male Target) - Shiny Group 3",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00312",
+      "name": "Female Lead (75% Male Target) - Shiny Group 4",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00313",
+      "name": "Female Lead (50% Male Target) - Shiny Group 1",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00314",
+      "name": "Female Lead (50% Male Target) - Shiny Group 2",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00315",
+      "name": "Female Lead (50% Male Target) - Shiny Group 3",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00316",
+      "name": "Female Lead (50% Male Target) - Shiny Group 4",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00317",
+      "name": "Female Lead (25% Male Target) - Shiny Group 1",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00318",
+      "name": "Female Lead (25% Male Target) - Shiny Group 2",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00319",
+      "name": "Female Lead (25% Male Target) - Shiny Group 3",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00320",
+      "name": "Female Lead (25% Male Target) - Shiny Group 4",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00325",
+      "name": "TM01 Move Modifier Code (Calculator)",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00326",
+      "name": "Trainer and Secret ID Modifier Code (Calculator)",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00327",
+      "name": "Change Name With Name Rater",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00328",
+      "name": "Dual-Slot Mode Modifier Code (Calculator)",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00329",
+      "name": "Music Modifier Code (Calculator)",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00330",
+      "name": "Weather Modifier Code (Calculator)",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00331",
+      "name": "Character Sprite Modifier Code (Calculator)",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00332",
+      "name": "Turnback Cave Room Count Code (Calculator)",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00333",
+      "name": "Levitation Code",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00334",
+      "name": "Bicycle Stays Enabled While in Buildings",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00335",
+      "name": "Camera Angle Modifier Code (Calculator)",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00336",
+      "name": "Max/Infinite HP",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00337",
+      "name": "Infinite PP",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00338",
+      "name": "Set Opponent's HP to One",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00339",
+      "name": "100% Catch Rate",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00340",
+      "name": "Normal",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00341",
+      "name": "Fighting",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00342",
+      "name": "Flying",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00343",
+      "name": "Poison",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00344",
+      "name": "Ground",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00345",
+      "name": "Rock",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00346",
+      "name": "Bug",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00347",
+      "name": "Ghost",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00348",
+      "name": "Steel",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00349",
+      "name": "???",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00350",
+      "name": "Fire",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00351",
+      "name": "Water",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00352",
+      "name": "Grass",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00353",
+      "name": "Electric",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00354",
+      "name": "Psychic",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00355",
+      "name": "Ice",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00356",
+      "name": "Dragon",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00357",
+      "name": "Dark",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00358",
+      "name": "Normal",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00359",
+      "name": "Fighting",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00360",
+      "name": "Flying",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00361",
+      "name": "Poison",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00362",
+      "name": "Ground",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00363",
+      "name": "Rock",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00364",
+      "name": "Bug",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00365",
+      "name": "Ghost",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00366",
+      "name": "Steel",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00367",
+      "name": "???",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00368",
+      "name": "Fire",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00369",
+      "name": "Water",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00370",
+      "name": "Grass",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00371",
+      "name": "Electric",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00372",
+      "name": "Psychic",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00373",
+      "name": "Ice",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00374",
+      "name": "Dragon",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00375",
+      "name": "Dark",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00376",
+      "name": "x2",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00377",
+      "name": "x4",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00378",
+      "name": "x8",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00379",
+      "name": "x16",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00380",
+      "name": "x32",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00381",
+      "name": "x64",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00382",
+      "name": "x128",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00383",
+      "name": "x256",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00384",
+      "name": "x512",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00385",
+      "name": "x1,024",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00386",
+      "name": "x2,048",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00387",
+      "name": "x4,096",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00388",
+      "name": "x8,192",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00389",
+      "name": "x16,384",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00390",
+      "name": "x32,768",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00391",
+      "name": "x65,536",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00392",
+      "name": "Male Lead (Any Female Target) - Shiny Group 1",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00393",
+      "name": "Male Lead (Any Female Target) - Shiny Group 2",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00394",
+      "name": "Male Lead (Any Female Target) - Shiny Group 3",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00395",
+      "name": "Male Lead (Any Female Target) - Shiny Group 4",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00396",
+      "name": "Female Lead (87.5% Male Target) - Shiny Group 1",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00397",
+      "name": "Female Lead (87.5% Male Target) - Shiny Group 2",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00398",
+      "name": "Female Lead (87.5% Male Target) - Shiny Group 3",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00399",
+      "name": "Female Lead (87.5% Male Target) - Shiny Group 4",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00400",
+      "name": "Female Lead (75% Male Target) - Shiny Group 1",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00401",
+      "name": "Female Lead (75% Male Target) - Shiny Group 2",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00402",
+      "name": "Female Lead (75% Male Target) - Shiny Group 3",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00403",
+      "name": "Female Lead (75% Male Target) - Shiny Group 4",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00404",
+      "name": "Female Lead (50% Male Target) - Shiny Group 1",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00405",
+      "name": "Female Lead (50% Male Target) - Shiny Group 2",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00406",
+      "name": "Female Lead (50% Male Target) - Shiny Group 3",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00407",
+      "name": "Female Lead (50% Male Target) - Shiny Group 4",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00408",
+      "name": "Female Lead (25% Male Target) - Shiny Group 1",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00409",
+      "name": "Female Lead (25% Male Target) - Shiny Group 2",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00410",
+      "name": "Female Lead (25% Male Target) - Shiny Group 3",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "ADAJ-B441AF1C",
+      "id": "ar-00411",
+      "name": "Female Lead (25% Male Target) - Shiny Group 4",
+      "issue": "동일 게임 ID를 공유하는 개조판·리비전 사이에서 코드가 달라 실행을 차단했습니다."
+    },
+    {
+      "key": "IPKK-67CDBA2A",
+      "id": "ar-00001",
+      "name": "Anti-Piracy Bypass Code",
+      "issue": "원본 E 블록 데이터 길이가 맞지 않아 실행을 차단했습니다."
+    },
+    {
+      "key": "IRAJ-4F2FDEC2",
+      "id": "ar-00134",
+      "name": "Obtain Liberty Pass",
+      "issue": "원본 E 블록 데이터 길이가 맞지 않아 실행을 차단했습니다."
+    },
+    {
+      "key": "IRAK-0F5D67C8",
+      "id": "ar-00145",
+      "name": "Liberty Pass",
+      "issue": "원본 E 블록 데이터 길이가 맞지 않아 실행을 차단했습니다."
+    },
+    {
+      "key": "IPKS-F88ADC52",
+      "id": "ar-00001",
+      "name": "Anti-Piracy Bypass Code",
+      "issue": "원본 E 블록 데이터 길이가 맞지 않아 실행을 차단했습니다."
+    },
+    {
+      "key": "IPKS-DE84DA0A",
+      "id": "ar-00001",
+      "name": "Anti-Piracy Bypass Code",
+      "issue": "원본 E 블록 데이터 길이가 맞지 않아 실행을 차단했습니다."
+    },
+    {
+      "key": "IPGS-1D38C3BC",
+      "id": "ar-00001",
+      "name": "Anti-Piracy Bypass Code",
+      "issue": "원본 E 블록 데이터 길이가 맞지 않아 실행을 차단했습니다."
+    },
+    {
+      "key": "IPGJ-8787FEAF",
+      "id": "ar-00001",
+      "name": "Anti-Piracy Bypass Code",
+      "issue": "원본 E 블록 데이터 길이가 맞지 않아 실행을 차단했습니다."
+    },
+    {
+      "key": "IPGS-6F74A516",
+      "id": "ar-00001",
+      "name": "Anti-Piracy Bypass Code",
+      "issue": "원본 E 블록 데이터 길이가 맞지 않아 실행을 차단했습니다."
+    },
+    {
+      "key": "IPKD-1CAB3FD9",
+      "id": "ar-00001",
+      "name": "Anti-Piracy Bypass Code",
+      "issue": "원본 E 블록 데이터 길이가 맞지 않아 실행을 차단했습니다."
+    },
+    {
+      "key": "IPKD-080EFB49",
+      "id": "ar-00001",
+      "name": "Anti-Piracy Bypass Code",
+      "issue": "원본 E 블록 데이터 길이가 맞지 않아 실행을 차단했습니다."
+    },
+    {
+      "key": "IPGD-E30FD415",
+      "id": "ar-00001",
+      "name": "Anti-Piracy Bypass Code",
+      "issue": "원본 E 블록 데이터 길이가 맞지 않아 실행을 차단했습니다."
+    },
+    {
+      "key": "IPGD-F7AA1085",
+      "id": "ar-00001",
+      "name": "Anti-Piracy Bypass Code",
+      "issue": "원본 E 블록 데이터 길이가 맞지 않아 실행을 차단했습니다."
+    },
+    {
+      "key": "IPGF-E1041645",
+      "id": "ar-00001",
+      "name": "Anti-Piracy Bypass Code",
+      "issue": "원본 E 블록 데이터 길이가 맞지 않아 실행을 차단했습니다."
+    },
+    {
+      "key": "IPGF-25024486",
+      "id": "ar-00001",
+      "name": "Anti-Piracy Bypass Code",
+      "issue": "원본 E 블록 데이터 길이가 맞지 않아 실행을 차단했습니다."
+    },
+    {
+      "key": "IPGF-02EB76C7",
+      "id": "ar-00001",
+      "name": "Anti-Piracy Bypass Code",
+      "issue": "원본 E 블록 데이터 길이가 맞지 않아 실행을 차단했습니다."
+    },
+    {
+      "key": "IPGF-FAD6EDBD",
+      "id": "ar-00001",
+      "name": "Anti-Piracy Bypass Code",
+      "issue": "원본 E 블록 데이터 길이가 맞지 않아 실행을 차단했습니다."
+    },
+    {
+      "key": "IPGF-7C01B9EB",
+      "id": "ar-00001",
+      "name": "Anti-Piracy Bypass Code",
+      "issue": "원본 E 블록 데이터 길이가 맞지 않아 실행을 차단했습니다."
+    },
+    {
+      "key": "IPKF-F16A1F7B",
+      "id": "ar-00001",
+      "name": "Anti-Piracy Bypass Code",
+      "issue": "원본 E 블록 데이터 길이가 맞지 않아 실행을 차단했습니다."
+    },
+    {
+      "key": "IPKF-EAB8E483",
+      "id": "ar-00001",
+      "name": "Anti-Piracy Bypass Code",
+      "issue": "원본 E 블록 데이터 길이가 맞지 않아 실행을 차단했습니다."
+    },
+    {
+      "key": "IPGI-0DAA88EF",
+      "id": "ar-00001",
+      "name": "Anti-Piracy Bypass Code",
+      "issue": "원본 E 블록 데이터 길이가 맞지 않아 실행을 차단했습니다."
+    },
+    {
+      "key": "IPGI-0A007D2E",
+      "id": "ar-00001",
+      "name": "Anti-Piracy Bypass Code",
+      "issue": "원본 E 블록 데이터 길이가 맞지 않아 실행을 차단했습니다."
+    },
+    {
+      "key": "IPKI-73F49A89",
+      "id": "ar-00001",
+      "name": "Anti-Piracy Bypass Code",
+      "issue": "원본 E 블록 데이터 길이가 맞지 않아 실행을 차단했습니다."
+    },
+    {
+      "key": "IPKI-745E6F48",
+      "id": "ar-00001",
+      "name": "Anti-Piracy Bypass Code",
+      "issue": "원본 E 블록 데이터 길이가 맞지 않아 실행을 차단했습니다."
+    },
+    {
+      "key": "VPYP-75449D37",
+      "id": "ar-00002",
+      "name": "Master Code",
+      "issue": "실행 코드가 없는 원본 안내 항목입니다."
+    }
+  ]
+}

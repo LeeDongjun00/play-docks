@@ -1,0 +1,4 @@
+<resources>
+    <string name="button_haptic_off">0 · Vibración de botones desactivada</string>
+    <string name="button_haptic_strength_summary">%1$d / 100 · El valor 0 desactiva la vibración de los botones</string>
+</resources>

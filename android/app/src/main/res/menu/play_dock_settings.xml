@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <group android:id="@+id/play_dock_options">
+        <item android:id="@+id/play_dock_haptics" android:title="진동 강도" />
+        <item android:id="@+id/play_dock_ds_settings" android:title="DS 레이아웃·입력·BIOS 및 저장 설정" />
+        <item android:id="@+id/play_dock_ds_library" android:title="DS 전용 라이브러리" />
+        <item android:id="@+id/play_dock_sources" android:title="등록한 폴더 및 파일" />
+        <item android:id="@+id/play_dock_licenses" android:title="코어와 라이선스" />
+        <item android:id="@+id/play_dock_switch" android:title="Switch 키·펌웨어·드라이버" />
+        <item android:id="@+id/play_dock_gba_bios" android:title="GBA BIOS 선택" />
+        <item android:id="@+id/play_dock_unknown" android:title="기종 확인" />
+    </group>
+    <group android:id="@+id/play_dock_import">
+        <item android:id="@+id/play_dock_add_folder" android:title="폴더 추가" />
+        <item android:id="@+id/play_dock_add_file" android:title="파일 추가" />
+    </group>
+</menu>

@@ -1,0 +1,184 @@
+{
+  "passed": true,
+  "total": 41,
+  "method": "Production C++ resolver and byte-identical melonDS AREngine.cpp compiled to WASM; generated Kotlin AR programs; synthetic DS/DSi RAM",
+  "deviceRamTest": {
+    "source_sha256": "3ae9b23a7461d814fcb7216841971c40b2f92a2f84e5dab19441937e4444406a",
+    "main_manager": 36109332,
+    "save_data": 36162548,
+    "field": 36310048,
+    "table": 36316812,
+    "replay_verified": true,
+    "other_RAM_unchanged": true,
+    "method": "Offline replay on a read-only capture from authorized Y700; live gameplay confirmation tracked separately"
+  },
+  "core_sha256": "cf801eb942f1911fc75258d45c5134d35a1077e68b6270db2f51144f283fcd40",
+  "resolver_sha256": "389cc2ab7390148d2b926044bca466f0bfae85c2923422da8cc26e3c50ad1847",
+  "on_device_tested": false,
+  "tests": [
+    {
+      "name": "find active grass table at a relocated heap address",
+      "passed": true
+    },
+    {
+      "name": "follow a second heap layout with the same SaveData",
+      "passed": true
+    },
+    {
+      "name": "parse populated NARC event headers and typed records",
+      "passed": true
+    },
+    {
+      "name": "no arbitrary unlinked encounter-shaped RAM is accepted",
+      "passed": true
+    },
+    {
+      "name": "inactive field is rejected",
+      "passed": true
+    },
+    {
+      "name": "an in-game application owning the field is rejected",
+      "passed": true
+    },
+    {
+      "name": "two distinct active tables are ambiguous and rejected",
+      "passed": true
+    },
+    {
+      "name": "a map without walking encounters is identified",
+      "passed": true
+    },
+    {
+      "name": "zero encounter species cannot pass readiness",
+      "passed": true
+    },
+    {
+      "name": "invalid level cannot pass readiness",
+      "passed": true
+    },
+    {
+      "name": "an out of bounds events pointer is rejected without a read fault",
+      "passed": true
+    },
+    {
+      "name": "IO addresses cannot be treated as pointers",
+      "passed": true
+    },
+    {
+      "name": "a location outside the matching SaveData is rejected",
+      "passed": true
+    },
+    {
+      "name": "corrupt event counts are rejected",
+      "passed": true
+    },
+    {
+      "name": "corrupt parsed event-array pointers are rejected",
+      "passed": true
+    },
+    {
+      "name": "DS mirrored pointer values resolve to canonical RAM",
+      "passed": true
+    },
+    {
+      "name": "DSi 16 MB RAM with a relocated high field heap is supported",
+      "passed": true
+    },
+    {
+      "name": "OverlayManager and SaveData are distinct and only the actual SaveData pointer is followed",
+      "passed": true
+    },
+    {
+      "name": "invalid SaveData BOOL headers are rejected",
+      "passed": true
+    },
+    {
+      "name": "unchanged real AR interpreter reproduces legacy fixed-offset failure on relocated data",
+      "passed": true
+    },
+    {
+      "name": "real Kotlin program + actual AR interpreter: table 2180920, species 1, level 1",
+      "passed": true
+    },
+    {
+      "name": "real Kotlin program + actual AR interpreter: table 2180920, species 1, level 50",
+      "passed": true
+    },
+    {
+      "name": "real Kotlin program + actual AR interpreter: table 2180920, species 1, level 100",
+      "passed": true
+    },
+    {
+      "name": "real Kotlin program + actual AR interpreter: table 2180920, species 249, level 1",
+      "passed": true
+    },
+    {
+      "name": "real Kotlin program + actual AR interpreter: table 2180920, species 249, level 50",
+      "passed": true
+    },
+    {
+      "name": "real Kotlin program + actual AR interpreter: table 2180920, species 249, level 100",
+      "passed": true
+    },
+    {
+      "name": "real Kotlin program + actual AR interpreter: table 2180920, species 493, level 1",
+      "passed": true
+    },
+    {
+      "name": "real Kotlin program + actual AR interpreter: table 2180920, species 493, level 50",
+      "passed": true
+    },
+    {
+      "name": "real Kotlin program + actual AR interpreter: table 2180920, species 493, level 100",
+      "passed": true
+    },
+    {
+      "name": "real Kotlin program + actual AR interpreter: table 2330920, species 1, level 1",
+      "passed": true
+    },
+    {
+      "name": "real Kotlin program + actual AR interpreter: table 2330920, species 1, level 50",
+      "passed": true
+    },
+    {
+      "name": "real Kotlin program + actual AR interpreter: table 2330920, species 1, level 100",
+      "passed": true
+    },
+    {
+      "name": "real Kotlin program + actual AR interpreter: table 2330920, species 249, level 1",
+      "passed": true
+    },
+    {
+      "name": "real Kotlin program + actual AR interpreter: table 2330920, species 249, level 50",
+      "passed": true
+    },
+    {
+      "name": "real Kotlin program + actual AR interpreter: table 2330920, species 249, level 100",
+      "passed": true
+    },
+    {
+      "name": "real Kotlin program + actual AR interpreter: table 2330920, species 493, level 1",
+      "passed": true
+    },
+    {
+      "name": "real Kotlin program + actual AR interpreter: table 2330920, species 493, level 50",
+      "passed": true
+    },
+    {
+      "name": "real Kotlin program + actual AR interpreter: table 2330920, species 493, level 100",
+      "passed": true
+    },
+    {
+      "name": "captured Y700 RAM resolves using the actual SaveData pointer",
+      "passed": true
+    },
+    {
+      "name": "captured Y700 OverlayManager cannot be mistaken for SaveData",
+      "passed": true
+    },
+    {
+      "name": "actual Kotlin AR program updates captured Y700 table without touching any other RAM bytes",
+      "passed": true
+    }
+  ]
+}

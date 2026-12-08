@@ -1,0 +1,5 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="me.magnum.melonds.y700.haptictest">
+    <uses-sdk android:minSdkVersion="31" android:targetSdkVersion="36" />
+    <application android:label="Temporary haptic strength test" android:hasCode="true" />
+    <instrumentation android:name=".HapticStrengthSmoke" android:targetPackage="me.magnum.melonds.y700.dev" />
+</manifest>

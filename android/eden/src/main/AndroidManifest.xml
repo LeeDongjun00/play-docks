@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Eden Emulator Project and yuzu Emulator Project, GPL-3.0-or-later. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-feature android:name="android.hardware.vulkan.version" android:version="0x401000" android:required="false"/>
+    <uses-feature android:name="android.hardware.nfc" android:required="false"/>
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE"/>
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    <uses-permission android:name="android.permission.VIBRATE"/>
+    <uses-permission android:name="android.permission.NFC"/>
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT"/>
+    <uses-permission android:name="android.permission.BLUETOOTH_SCAN" android:usesPermissionFlags="neverForLocation"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE"/>
+
+    <application>
+        <activity android:name=".ui.main.MainActivity" android:process=":eden" android:enabled="@bool/playdock_eden_enabled"
+            android:theme="@style/Theme.Yuzu.Splash.Main" android:exported="false"/>
+        <activity android:name=".features.settings.ui.SettingsActivity" android:process=":eden" android:enabled="@bool/playdock_eden_enabled"
+            android:theme="@style/Theme.Yuzu.Main" android:exported="false"/>
+        <activity android:name=".features.settings.ui.SettingsSubscreenActivity" android:process=":eden" android:enabled="@bool/playdock_eden_enabled"
+            android:theme="@style/Theme.Yuzu.Main" android:exported="false"/>
+        <activity android:name=".activities.EmulationActivity" android:process=":eden"
+            android:enabled="@bool/playdock_eden_enabled"
+            android:theme="@style/Theme.Yuzu.Main" android:exported="false"
+            android:screenOrientation="sensorLandscape" android:launchMode="singleTop"
+            android:supportsPictureInPicture="true"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|uiMode">
+            <meta-data android:name="android.nfc.action.TECH_DISCOVERED" android:resource="@xml/nfc_tech_filter" />
+        </activity>
+        <service android:name=".utils.ForegroundService" android:process=":eden"
+            android:enabled="@bool/playdock_eden_enabled"
+            android:foregroundServiceType="specialUse" android:exported="false">
+            <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="Keep emulation running in background"/>
+        </service>
+        <provider android:name=".features.DocumentProvider" android:process=":eden"
+            android:enabled="@bool/playdock_eden_enabled"
+            android:authorities="${applicationId}.user" android:grantUriPermissions="true"
+            android:exported="true" android:permission="android.permission.MANAGE_DOCUMENTS">
+            <intent-filter>
+                <action android:name="android.content.action.DOCUMENTS_PROVIDER"/>
+            </intent-filter>
+        </provider>
+        <provider android:name="androidx.core.content.FileProvider" android:process=":eden"
+            android:enabled="@bool/playdock_eden_enabled"
+            android:authorities="${applicationId}.provider" android:exported="false" android:grantUriPermissions="true">
+            <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/file_paths"/>
+        </provider>
+    </application>
+</manifest>

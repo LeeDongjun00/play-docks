@@ -1,0 +1,45 @@
+name: Y700 ARM64 preview
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'Core/**'
+      - 'android/**'
+      - 'tests/y700/**'
+      - 'CMakeLists.txt'
+      - '.github/workflows/y700.yml'
+  pull_request:
+    paths:
+      - 'Core/Y700Defaults.h'
+      - 'tests/y700/**'
+      - 'android/build.gradle.kts'
+      - '.github/workflows/y700.yml'
+permissions:
+  contents: read
+jobs:
+  profile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - run: g++ -std=c++17 -Wall -Wextra -Werror -I. tests/y700/profile_test.cpp -o /tmp/y700-profile-test
+      - run: /tmp/y700-profile-test
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          submodules: recursive
+          fetch-depth: 0
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: android-actions/setup-android@v3
+      - run: sdkmanager 'platforms;android-36' 'build-tools;36.0.0' 'ndk;29.0.14206865' 'cmake;3.22.1'
+      - run: bash ./gradlew :android:assembleY700Optimized :android:lintY700Optimized --no-daemon --max-workers=2
+      - run: python3 tests/y700/verify_apk.py android/build/outputs/apk/y700/optimized/android-y700-optimized.apk
+      - uses: actions/upload-artifact@v7
+        with:
+          name: PSP-Y700-preview-arm64
+          path: android/build/outputs/apk/y700/optimized/*.apk
+          if-no-files-found: error

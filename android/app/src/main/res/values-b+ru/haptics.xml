@@ -1,0 +1,4 @@
+<resources>
+    <string name="button_haptic_off">0 · Вибрация кнопок отключена</string>
+    <string name="button_haptic_strength_summary">%1$d / 100 · Установите 0, чтобы отключить вибрацию кнопок</string>
+</resources>

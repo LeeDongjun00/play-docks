@@ -1,0 +1,4 @@
+<resources>
+    <string name="button_haptic_off">0 · 按钮振动已关闭</string>
+    <string name="button_haptic_strength_summary">%1$d / 100 · 设为 0 可关闭按钮振动</string>
+</resources>

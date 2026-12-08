@@ -1,0 +1,22 @@
+{
+  "versionCode": 52,
+  "versionName": "2.0.1 Y700 KO11 CHEATS GH",
+  "package": "me.magnum.melonds.y700.dev",
+  "apkSha256": "f9f94de8ef4c2d115e68b0795fcea95c0bddd122c7447f8462fed2ece3a26a2d",
+  "unitTests": 53,
+  "testFailures": 0,
+  "nativeArm64Build": "passed",
+  "lint": "passed; 509 warnings, 210 existing errors filtered by existing baseline",
+  "supportedGame": "IPGK-9DF0F2A8",
+  "catalogSourceDate": "2026-10-31",
+  "catalogCheats": 592,
+  "catalogGroups": 48,
+  "pokemonChoices": 493,
+  "moveChoices": 467,
+  "configuredRecipes": 15,
+  "imageOriginalUnmodified": true,
+  "addedComponent": "BUTTON_CHEAT_MENU",
+  "sourceCoreChanges": "AREngine.h: public RunCheatOnce wrapper; existing interpreter unchanged",
+  "realDeviceGameplayVerified": false,
+  "androidUiDeviceTested": false
+}

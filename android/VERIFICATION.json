@@ -1,0 +1,220 @@
+{
+  "apk": {
+    "name": "NintendoDs-Y700-arm64-pokemon-cheats-speed-components.apk",
+    "package": "me.magnum.melonds.y700.dev",
+    "version_code": 60,
+    "version_name": "2.0.1 Y700 KO19 SPEED GH",
+    "bytes": 53803760,
+    "sha256": "917ba195745c1926a9c013424d241007fab766afbd7de818f918129a89369f0b",
+    "certificate_sha256": "95840c2aa10773e62ed7af22450840a908db998c80abeb2ca752e1150d604c65",
+    "signature_verified": true,
+    "zipalign_16k_verified": true
+  },
+  "catalog": {
+    "source": "https://gbatemp.net/threads/deadskullzjrs-nds-i-cheat-databases.488711/",
+    "sourceVersion": "2026-10-31",
+    "sourceSha256": "c83b7bf40e6d8f8f483e4236b155a67236abe96de8e15ccd6468d2e46977b94a",
+    "sourceTitles": 319,
+    "matchedGames": 314,
+    "entries": 328831,
+    "sourceEntries": 331826,
+    "families": 24,
+    "koreanGames": 14,
+    "blockedEntries": 197
+  },
+  "unit_test_total": 75,
+  "unit_tests": [
+    {
+      "name": "me.magnum.melonds.domain.model.FastForwardSpeedTest",
+      "tests": "6",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "me.magnum.melonds.impl.layout.LayoutCatalogTest",
+      "tests": "4",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "me.magnum.melonds.impl.layout.LayoutConfigurationDtoTest",
+      "tests": "2",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "me.magnum.melonds.impl.layout.MaximizedStackLayoutTest",
+      "tests": "5",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "me.magnum.melonds.impl.layout.PerformanceComponentLayoutTest",
+      "tests": "2",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "me.magnum.melonds.impl.layout.SavedLayoutVariantMatcherTest",
+      "tests": "9",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "me.magnum.melonds.impl.layout.Y700LandscapeLayoutTest",
+      "tests": "3",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "me.magnum.melonds.ui.emulator.cheats.PokemonCheatCatalogTest",
+      "tests": "6",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "me.magnum.melonds.ui.emulator.cheats.QuickCheatRecipesTest",
+      "tests": "10",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "me.magnum.melonds.ui.emulator.cheats.SoulSilverEncounterSnapshotTest",
+      "tests": "8",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "me.magnum.melonds.ui.emulator.input.FrontendInputHandlerTest",
+      "tests": "3",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "me.magnum.melonds.ui.emulator.model.PerformanceSnapshotTest",
+      "tests": "4",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "me.magnum.melonds.VersionTest",
+      "tests": "13",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    }
+  ],
+  "lint": {
+    "passed": true,
+    "existing_errors_baselined": 210,
+    "warnings": 519
+  },
+  "native": {
+    "unchanged_from_layout_components_build": false,
+    "optimization_retained": "-O2",
+    "optimization_verified_files": [
+      "EmulatorArgsBuilder.cpp",
+      "ARMInterpreter.cpp",
+      "GPU3D_Soft.cpp",
+      "NDS.cpp",
+      "ARMJIT.cpp"
+    ],
+    "hashes": {
+      "lib/arm64-v8a/libandroidx.graphics.path.so": "41e9a793c43a0f4fddb19e33f346bace464f30f888ba7b9eaf96294ea115bfb6",
+      "lib/arm64-v8a/libimage_processing_util_jni.so": "0292b063fafccf734472cbb59588e756c2dbca907c72021ba6fbf126385508a2",
+      "lib/arm64-v8a/libmelonDS-android-frontend.so": "0a389464c1a3fea797e6d34e6a2fe1a3bdbad3397d70699de3344977e8d72578",
+      "lib/arm64-v8a/libsurface_util_jni.so": "a5c9d1928ea92ec7a94dff8cf666e7739cd734198b9f0ae1d4e28ea3c86516ba"
+    },
+    "change": "Runtime speed overrides and exact tenths targets; existing active field pointer resolver retained"
+  },
+  "retained": {
+    "performance_component": true,
+    "forced_diagnostics_removed": true,
+    "start_select_english": true,
+    "photo_icon_and_splash": true,
+    "existing_soulsilver_ids_and_forms": true,
+    "favorites": true
+  },
+  "cheat_icon_transparent": true,
+  "speed_components": {
+    "enabled": true,
+    "default_decimal_step": "0.1",
+    "fixed_multipliers": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "native_tests": {
+      "passed": true,
+      "total": 6,
+      "decimal_targets_checked": 1000,
+      "setter_sha256": "83f0c090e15dca907f2dc41cddb668b7406f0cf18c3b95010ae51774f02366a2",
+      "results": [
+        {
+          "name": "all 0.1 steps from 0.1 to 100.0 produce exact integer FPS targets",
+          "passed": true
+        },
+        {
+          "name": "fixed 2x through 5x bypass the saved 2.5x default",
+          "passed": true
+        },
+        {
+          "name": "configuration updates retain an active fixed speed",
+          "passed": true
+        },
+        {
+          "name": "default button restores decimal saved speed after a preset",
+          "passed": true
+        },
+        {
+          "name": "disabling restores 60FPS and normal performance-hint deadline",
+          "passed": true
+        },
+        {
+          "name": "unlimited default and a fixed preset keep separate limiter modes",
+          "passed": true
+        }
+      ],
+      "adapter": "Actual JNI setter compiled to WebAssembly with recording hint session; configuration replay follows production call",
+      "device_tested": false
+    },
+    "device_tested": false
+  },
+  "cheat_feedback": {
+    "enabled": true,
+    "fixed_footer": true,
+    "result_toast": true,
+    "silent_rejections_replaced": true,
+    "encounter_readback": true
+  },
+  "encounter_resolver": {
+    "enabled": true,
+    "native_tests": 41,
+    "old_fixed_offset_failure_reproduced_on_synthetic_RAM": true,
+    "source_template_assets_preserved": true
+  },
+  "device_pointer_fix": {
+    "enabled": true,
+    "save_data_pointer": "0x02112280",
+    "incorrect_old_manager_pointer": "0x0211226C",
+    "device_RAM_replay_verified": true
+  },
+  "runtime": {
+    "y700_ui_tested": false,
+    "all_game_effects_tested": false,
+    "note": "Source format, ROM matching and preservation verified. In-game cheat effects require each ROM and game state."
+  }
+}

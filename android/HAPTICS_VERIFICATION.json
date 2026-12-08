@@ -1,0 +1,39 @@
+{
+  "versionCode": 62,
+  "versionName": "2.0.1 Y700 KO21 HAPTIC FIX GH",
+  "apk": "C:\\dev\\NDS\\dist\\NintendoDs-Y700-arm64-haptic-fix.apk",
+  "sha256": "a34af7cb2429d2fe708a5b19da3994169a330361389522d6a3b6882d86ba6c08",
+  "certificateSha256": "95840c2aa10773e62ed7af22450840a908db998c80abeb2ca752e1150d604c65",
+  "unitTests": 84,
+  "testFailures": 0,
+  "lint": "passed; 505 warnings and 210 existing errors filtered by existing baseline",
+  "previousAssetsAndNativeLibrariesByteIdentical": true,
+  "nativeLibraries": {
+    "lib/arm64-v8a/libmelonDS-android-frontend.so": "0a389464c1a3fea797e6d34e6a2fe1a3bdbad3397d70699de3344977e8d72578",
+    "lib/arm64-v8a/libandroidx.graphics.path.so": "41e9a793c43a0f4fddb19e33f346bace464f30f888ba7b9eaf96294ea115bfb6",
+    "lib/arm64-v8a/libsurface_util_jni.so": "a5c9d1928ea92ec7a94dff8cf666e7739cd734198b9f0ae1d4e28ea3c86516ba",
+    "lib/arm64-v8a/libimage_processing_util_jni.so": "0292b063fafccf734472cbb59588e756c2dbca907c72021ba6fbf126385508a2"
+  },
+  "device": "HA2HQFB7 / TB323FU / Android 16",
+  "deviceSettingsWidgetTested": true,
+  "settingsPersistenceTested": true,
+  "testedStrengths": [
+    0,
+    10,
+    50,
+    100
+  ],
+  "zeroPreviewAndButtonsEmitNoVibration": true,
+  "devicePressPeakAmplitude": {
+    "10": 0.04,
+    "50": 0.38,
+    "100": 1.0
+  },
+  "devicePressHoldMs": {
+    "10": 2,
+    "50": 6,
+    "100": 10
+  },
+  "originalUserStrengthRestored": 100,
+  "physicalFeelSubjectivelyVerified": false
+}
