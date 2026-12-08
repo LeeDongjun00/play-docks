@@ -10,6 +10,13 @@ REQUIRED = {
     "libppsspp_jni.so": b"Java_org_ppsspp_ppsspp_NativeApp_init",
     "libyuzu-android.so": b"Java_org_yuzu_yuzu_1emu_NativeLibrary_run",
 }
+CORE_LIBRARIES = {
+    "nds": {"libmelonDS-android-frontend.so"},
+    "gameboy": {"libplaydock_gameboy.so", "libplaydock_mgba.so"},
+    "psp": {"libppsspp_jni.so"},
+    "switch": {"libyuzu-android.so", "libfile_redirect_hook.so", "libgsl_alloc_hook.so",
+               "libhook_impl.so", "libmain_hook.so"},
+}
 ANDROID_LIBRARIES = {
     "libaaudio.so", "libandroid.so", "libcamera2ndk.so", "libc.so", "libdl.so",
     "libEGL.so", "libGLESv2.so", "libGLESv3.so", "libjnigraphics.so", "liblog.so",
@@ -53,12 +60,18 @@ def verify_library(name, data):
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("apk")
+    cli.add_argument("--core", choices=("all", *CORE_LIBRARIES), default="all")
     args = cli.parse_args()
     with ZipFile(args.apk) as apk:
         libraries = {name.split("/")[-1]: name for name in apk.namelist()
                      if name.startswith("lib/") and name.endswith(".so")}
-        if not REQUIRED.keys() <= libraries.keys():
-            raise ValueError(f"Missing libraries: {sorted(REQUIRED.keys() - libraries.keys())}")
+        core_libraries = set.union(*CORE_LIBRARIES.values())
+        expected = core_libraries if args.core == "all" else CORE_LIBRARIES[args.core]
+        missing_cores = expected - libraries.keys()
+        unexpected_cores = (core_libraries - expected) & libraries.keys()
+        if missing_cores or unexpected_cores:
+            raise ValueError(f"Wrong libraries for {args.core}: missing {sorted(missing_cores)}, "
+                             f"unexpected {sorted(unexpected_cores)}")
         for name, member in sorted(libraries.items()):
             if not member.startswith("lib/arm64-v8a/"):
                 raise ValueError(f"Unexpected ABI: {member}")

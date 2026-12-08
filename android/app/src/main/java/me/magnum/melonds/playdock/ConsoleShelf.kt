@@ -15,12 +15,13 @@ import android.widget.TextView
 
 internal class ConsoleShelf(
     context: Context,
+    systems: List<SystemType>,
     onSelect: (SystemType) -> Unit
 ) : HorizontalScrollView(context) {
 
     private val row = LinearLayout(context).apply { gravity = Gravity.CENTER }
     private val sheet = context.assets.open("playdock/console-shelf.png").use(BitmapFactory::decodeStream)
-    private val tiles = SystemType.entries.associateWith { console -> Tile(console, onSelect) }
+    private val tiles = systems.associateWith { console -> Tile(console, onSelect) }
 
     init {
         isHorizontalScrollBarEnabled = false

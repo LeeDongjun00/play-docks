@@ -15,6 +15,7 @@ import android.provider.DocumentsProvider
 import android.webkit.MimeTypeMap
 import java.io.*
 import org.yuzu.yuzu_emu.R
+import org.yuzu.yuzu_emu.YuzuApplication
 import org.yuzu.yuzu_emu.getPublicFilesDir
 
 class DocumentProvider : DocumentsProvider() {
@@ -42,7 +43,7 @@ class DocumentProvider : DocumentsProvider() {
             DocumentsContract.Document.COLUMN_SIZE
         )
 
-        const val AUTHORITY: String = "dev.playdock.user"
+        val AUTHORITY: String get() = "${YuzuApplication.appContext.packageName}.user"
         const val ROOT_ID: String = "root"
     }
 
