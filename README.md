@@ -1,3 +1,6 @@
+<!-- s-mile:app-icon v1 -->
+<img src="./smile-app-icon.png" alt="앱 아이콘" width="72" height="72" />
+
 # play-dock
 
 Lenovo Legion Y700 5세대용 Android 앱과 Windows x64용 게임 런처입니다. 첫 화면 중앙에서 게임기를 선택하면 해당 기종의 게임 목록이 열립니다.
