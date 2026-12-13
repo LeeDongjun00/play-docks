@@ -12,10 +12,11 @@ internal interface EmulatorCore {
     val processSuffix: String? get() = null
     val supportsSaveImport: Boolean get() = false
 
-    fun launch(context: Context, game: LibraryGame): Intent
+    suspend fun launch(context: Context, game: LibraryGame): Intent
     fun blockedReason(context: Context): String? = null
     fun initializeProcess(application: Application) = Unit
     fun settings(context: Context): Intent? = null
+    fun layouts(context: Context, system: SystemType): Intent
     fun library(context: Context): Intent? = null
     fun importSave(context: Context, game: LibraryGame, source: Uri): Unit = error("저장 가져오기를 지원하지 않습니다.")
     fun importBios(context: Context, source: Uri): Unit = error("BIOS 가져오기를 지원하지 않습니다.")

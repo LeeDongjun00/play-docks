@@ -12,6 +12,8 @@
 
 개발 APK는 통합 앱과 나란히 설치됩니다. Android는 패키지별로 등록한 ROM 폴더 권한과 앱 내부 저장 데이터를 관리합니다. 테스트에 필요한 폴더는 개발 APK에서도 등록합니다. 프로필별 Android 빌드 결과는 `android/app/build/core-<프로필>/`에, 통합 결과는 기존 `android/app/build/`에 기록됩니다.
 
+기존 통합 앱의 서명이 다르거나 저장을 분리해 실기기에서 전체 코어를 검증할 때는 `scripts/build.ps1 -Core All -SideBySide`를 사용합니다. 결과는 `dist/play-dock-preview-arm64.apk`, 패키지는 `dev.playdock.preview`입니다. 이 앱에서 테스트용 폴더를 등록하면 됩니다.
+
 ## NDS 작업 예시
 
 라이브러리에서 DS 게임을 실행하고 저장 데이터를 가져오는 코드는 `android/app/src/coreNds/java/me/magnum/melonds/playdock/cores/nds/NdsCore.kt`에 있습니다. 에뮬레이터 화면·터치·레이아웃은 `android/app/src/main/java/me/magnum/melonds/ui/emulator/`, DS 치트 화면은 같은 소스 트리의 `ui/cheats/`에서 시작합니다. JNI 연결은 `android/app/src/main/cpp/MelonDSAndroidJNI.cpp`, 코어 엔진은 `android/melonDS-android-lib/src/`에 있습니다. [DS 치트 자료](../android/POKEMON_CHEATS.ko.md)와 [Y700 작업 기록](../android/Y700.ko.md)을 관련 기능의 참고 자료로 사용합니다.
@@ -42,3 +44,4 @@ git sparse-checkout set android/app android/buildSrc android/common android/grad
 - `EmulatorCore`와 `CoreRegistry`는 선택된 코어를 런처에 연결합니다. 각 코어는 자신의 `src/core…/`에서 게임 실행, 설정 화면, 아이콘 읽기 또는 저장 가져오기처럼 자신이 제공하는 동작을 등록합니다.
 - 공통 라이브러리는 문서 접근, ROM 기종 확인, 카드 목록과 정렬을 관리합니다. DS 기반 Android 셸의 Kotlin·리소스는 현재 모든 프로필에서 공유합니다. 다른 코어의 개발 APK는 melonDS 네이티브 라이브러리와 DS 전용 화면 진입점을 제외합니다.
 - `scripts/verify-apk.py`는 프로필의 ARM64 코어와 JNI 심볼, ELF 정렬 및 네이티브 의존성을 검사합니다. 다른 코어가 포함되거나 필요한 코어가 빠지면 빌드가 실패합니다.
+- 홈의 **게임 버튼·화면 배치**는 선택한 기종을 해당 코어의 `layouts(context, system)`으로 전달합니다. GB 계열은 `coreGameBoy`의 배치와 터치 판정을 함께 사용합니다. DS·PSP·Switch 편집과 저장은 각각 melonDS·PPSSPP·Eden에서 관리합니다.

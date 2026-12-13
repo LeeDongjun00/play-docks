@@ -75,8 +75,8 @@ internal object RomHeader {
         extension(name) == "chd" && text(bytes, 0, "MComprHD") ||
             extension(name) == "iso" && text(bytes, 0x8001, "CD001")
 
-    fun read(input: InputStream): ByteArray {
-        val header = ByteArray(HEADER_BYTES)
+    fun read(input: InputStream, limit: Int = HEADER_BYTES): ByteArray {
+        val header = ByteArray(limit)
         var length = 0
         while (length < header.size) {
             val count = input.read(header, length, header.size - length)
@@ -85,6 +85,9 @@ internal object RomHeader {
         }
         return header.copyOf(length)
     }
+
+    fun readForName(input: InputStream, name: String): ByteArray =
+        read(input, if (extension(name) == "iso") HEADER_BYTES else 0x160)
 }
 
 internal object GameFiles {
@@ -93,13 +96,20 @@ internal object GameFiles {
     fun isManagedDs(context: Context, uri: Uri): Boolean =
         context.getSharedPreferences("playdock", Context.MODE_PRIVATE).getBoolean("managed-ds:$uri", false)
 
-    fun markManagedDs(context: Context, uri: Uri) {
-        context.getSharedPreferences("playdock", Context.MODE_PRIVATE).edit()
-            .putBoolean("managed-ds:$uri", true).apply()
+    fun legacyDsKey(uri: Uri) = MessageDigest.getInstance("SHA-256").digest(uri.toString().toByteArray()).hex()
+
+    private fun dsProperty(context: Context, uri: Uri, property: String): String? {
+        val prefs = context.getSharedPreferences("playdock", Context.MODE_PRIVATE)
+        val root = prefs.getString("ds-root:$uri", null) ?: return null
+        return prefs.getString("$property:$root", null)
     }
 
+    fun dsSlotName(context: Context, uri: Uri) = dsProperty(context, uri, "ds-slot-name")
+    fun dsScreenshotKey(context: Context, uri: Uri) = dsProperty(context, uri, "ds-screens")
+
     fun dsDirectory(context: Context, uri: Uri, states: Boolean): File {
-        val key = MessageDigest.getInstance("SHA-256").digest(uri.toString().toByteArray()).hex()
+        val key = context.getSharedPreferences("playdock", Context.MODE_PRIVATE)
+            .getString("ds-root:$uri", null) ?: legacyDsKey(uri)
         val parent = File(context.filesDir, "cores/melonds/$key")
         return File(parent, if (states) "states" else "saves").apply { mkdirs() }
     }
@@ -131,8 +141,10 @@ internal object GameFiles {
         return output.toByteArray()
     }
 
+    @Synchronized
     fun copyNewSave(context: Context, source: Uri, target: File, limit: Int) {
-        if (target.exists()) error("이 게임에는 이미 저장 데이터가 있습니다.")
+        if ((target.exists() && (!target.isFile || target.length() != 0L)) ||
+            File(target.path + ".bak").exists()) error("이 게임에는 이미 저장 데이터가 있습니다.")
         val bytes = readBounded(context, source, limit)
         require(bytes.isNotEmpty()) { "저장 파일이 비어 있습니다." }
         write(target, bytes)

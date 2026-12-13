@@ -1,0 +1,21 @@
+play-dock for Windows
+
+RetroArch 1.22.2   GPL-3.0
+https://github.com/libretro/RetroArch/tree/v1.22.2
+https://buildbot.libretro.com/stable/1.22.2/windows/x86_64/
+
+Libretro cores and data
+https://buildbot.libretro.com/nightly/windows/x86_64/latest/
+https://buildbot.libretro.com/assets/system/PPSSPP.zip
+
+mGBA   MPL-2.0
+https://github.com/libretro/mgba
+
+melonDS DS   GPL-3.0-or-later
+https://github.com/JesseTG/melonds-ds
+
+PPSSPP   GPL-2.0-or-later
+https://github.com/hrydgard/ppsspp
+
+Eden v0.2.1   GPL-3.0-or-later
+https://git.eden-emu.dev/eden-emu/eden/releases/tag/v0.2.1

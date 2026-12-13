@@ -2,7 +2,8 @@
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
     <group android:id="@+id/play_dock_options">
         <item android:id="@+id/play_dock_haptics" android:title="진동 강도" />
-        <item android:id="@+id/play_dock_ds_settings" android:title="DS 레이아웃·입력·BIOS 및 저장 설정" />
+        <item android:id="@+id/play_dock_layouts" android:title="게임 버튼·화면 배치" />
+        <item android:id="@+id/play_dock_ds_settings" android:title="DS 입력·BIOS 및 저장 설정" />
         <item android:id="@+id/play_dock_ds_library" android:title="DS 전용 라이브러리" />
         <item android:id="@+id/play_dock_sources" android:title="등록한 폴더 및 파일" />
         <item android:id="@+id/play_dock_licenses" android:title="코어와 라이선스" />

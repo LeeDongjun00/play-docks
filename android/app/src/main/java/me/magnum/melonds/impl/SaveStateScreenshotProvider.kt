@@ -7,6 +7,7 @@ import androidx.documentfile.provider.DocumentFile
 import com.squareup.picasso.Picasso
 import me.magnum.melonds.domain.model.rom.Rom
 import me.magnum.melonds.domain.model.SaveStateSlot
+import me.magnum.melonds.playdock.GameFiles
 import java.io.File
 
 class SaveStateScreenshotProvider(
@@ -44,7 +45,7 @@ class SaveStateScreenshotProvider(
     }
 
     private fun getRomSaveStateScreenshotFile(rom: Rom, saveState: SaveStateSlot, createDirectoriesIfNeeded: Boolean = false): File? {
-        val romDirectoryName = rom.uri.hashCode().toString()
+        val romDirectoryName = GameFiles.dsScreenshotKey(context, rom.uri) ?: rom.uri.hashCode().toString()
         val romDirectory = File(getScreenshotsDir(), romDirectoryName)
 
         if (!romDirectory.isDirectory && createDirectoriesIfNeeded && !romDirectory.mkdirs()) {

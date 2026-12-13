@@ -63,6 +63,9 @@
 #include "Common/System/Display.h"
 #include "Common/System/Request.h"
 #include "Common/System/System.h"
+#if PPSSPP_PLATFORM(ANDROID)
+#include "Common/File/AndroidStorage.h"
+#endif
 #include "Common/System/OSD.h"
 #include "Common/System/NativeApp.h"
 
@@ -126,6 +129,7 @@
 #include "UI/EmuScreen.h"
 #include "UI/GameInfoCache.h"
 #include "UI/GameSettingsScreen.h"
+#include "UI/TouchControlLayoutScreen.h"
 #include "UI/DeveloperToolsScreen.h"
 #include "UI/GPUDriverTestScreen.h"
 #include "UI/MiscScreens.h"
@@ -433,10 +437,14 @@ void NativeInit(int argc, const char *argv[], const char *savegame_dir, const ch
 		}
 	} else {
 		INFO_LOG(Log::System, "No memstick directory file found (tried to open '%s')", memstickDirFile.c_str());
+		if (System_GetPropertyBool(SYSPROP_ANDROID_SCOPED_STORAGE) && !g_extFilesDir.empty()) {
+			// Use PPSSPP's app-private memory stick when launching a game from the library on first use.
+			g_Config.memStickDirectory = Path(g_extFilesDir);
+		}
 	}
 
 	// Attempt to create directories after reading the path.
-	if (!System_GetPropertyBool(SYSPROP_ANDROID_SCOPED_STORAGE)) {
+	if (!g_Config.memStickDirectory.empty()) {
 		CreateSysDirectories();
 	}
 #elif PPSSPP_PLATFORM(UWP) && !defined(__LIBRETRO__)
@@ -514,6 +522,7 @@ void NativeInit(int argc, const char *argv[], const char *savegame_dir, const ch
 
 	bool gotBootFilename = false;
 	bool gotoGameSettings = false;
+	bool gotoTouchLayout = false;
 	bool gotoTouchScreenTest = false;
 	bool gotoDeveloperTools = false;
 	boot_filename.clear();
@@ -590,6 +599,8 @@ void NativeInit(int argc, const char *argv[], const char *savegame_dir, const ch
 					gotoTouchScreenTest = true;
 				if (!strcmp(argv[i], "--gamesettings"))
 					gotoGameSettings = true;
+				if (!strcmp(argv[i], "--touchlayout"))
+					gotoTouchLayout = true;
 				if (!strcmp(argv[i], "--developertools"))
 					gotoDeveloperTools = true;
 				if (!strncmp(argv[i], "--appendconfig=", strlen("--appendconfig=")) && strlen(argv[i]) > strlen("--appendconfig=")) {
@@ -716,6 +727,9 @@ void NativeInit(int argc, const char *argv[], const char *savegame_dir, const ch
 	if (g_Config.memStickDirectory.empty()) {
 		INFO_LOG(Log::System, "No memstick directory! Asking for one to be configured.");
 		g_screenManager->switchScreen(new LogoScreen(AfterLogoScreen::MEMSTICK_SCREEN_INITIAL_SETUP));
+	} else if (gotoTouchLayout) {
+		g_screenManager->switchScreen(new MainScreen());
+		NativeOpenTouchLayout();
 	} else if (gotoGameSettings) {
 		g_screenManager->switchScreen(new LogoScreen(AfterLogoScreen::TO_GAME_SETTINGS));
 	} else if (gotoTouchScreenTest) {
@@ -1455,6 +1469,15 @@ void System_PostUIMessage(UIMessage message, std::string_view param) {
 void System_RunOnMainThread(std::function<void()> func) {
 	std::lock_guard<std::mutex> lock(g_pendingMutex);
 	g_pendingClosures.push_back(std::move(func));
+}
+
+void NativeOpenTouchLayout() {
+	System_RunOnMainThread([] {
+		if (g_screenManager && g_screenManager->topScreen() &&
+			strcmp(g_screenManager->topScreen()->tag(), "TouchControlLayout") != 0) {
+			g_screenManager->push(new TouchControlLayoutScreen(Path()));
+		}
+	});
 }
 
 void NativeResized() {

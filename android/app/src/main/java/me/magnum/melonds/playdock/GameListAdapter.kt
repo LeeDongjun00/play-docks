@@ -40,6 +40,7 @@ internal class GameListAdapter(
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int) = Holder(LinearLayout(parent.context))
     override fun getItemCount() = (preview ?: items).size
+    fun positionOf(id: String) = (preview ?: items).indexOfFirst { it.game.id == id }
     override fun onBindViewHolder(holder: Holder, position: Int) = holder.bind((preview ?: items)[position])
     override fun onViewRecycled(holder: Holder) = holder.recycle()
 

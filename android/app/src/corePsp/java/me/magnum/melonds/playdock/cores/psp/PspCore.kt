@@ -22,7 +22,9 @@ internal class PspCore @Inject constructor() : EmulatorCore {
     override val systems = setOf(SystemType.PSP)
     override val processSuffix = "ppsspp"
 
-    override fun launch(context: Context, game: LibraryGame) = Intent(context, PpssppActivity::class.java)
+    override suspend fun launch(context: Context, game: LibraryGame) = Intent(context, PpssppActivity::class.java)
+    override fun layouts(context: Context, system: SystemType) =
+        Intent(context, PpssppActivity::class.java).putExtra(PpssppActivity.ARGS_EXTRA_KEY, "--touchlayout")
 
     override fun hasArtwork(game: LibraryGame) = RomHeader.extension(game.name) == "pbp"
 

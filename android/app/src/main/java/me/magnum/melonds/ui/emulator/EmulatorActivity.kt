@@ -665,12 +665,18 @@ class EmulatorActivity : AppCompatActivity() {
 
     private fun updateDisplays() {
         val currentDisplay = ContextCompat.getDisplayOrDefault(this)
-        val secondaryDisplay = secondaryDisplaySelector.getSecondaryDisplay(this)
-
-        val displays = deviceLayoutDisplayMapper.mapDisplaysToLayoutDisplays(currentDisplay, secondaryDisplay)
-        viewModel.setConnectedDisplays(displays)
-
-        showExternalDisplay(secondaryDisplay)
+        if (!currentDisplay.isValid || isFinishing || isDestroyed) return
+        val secondaryDisplay = secondaryDisplaySelector.getSecondaryDisplay(this)?.takeIf { it.isValid }
+        try {
+            showExternalDisplay(secondaryDisplay)
+            viewModel.setConnectedDisplays(deviceLayoutDisplayMapper.mapDisplaysToLayoutDisplays(currentDisplay, secondaryDisplay))
+        } catch (unavailable: WindowManager.InvalidDisplayException) {
+            android.util.Log.w("melonDS", "External display unavailable; keeping DS screens on the game display", unavailable)
+            showExternalDisplay(null)
+            if (currentDisplay.isValid) {
+                viewModel.setConnectedDisplays(deviceLayoutDisplayMapper.mapDisplaysToLayoutDisplays(currentDisplay, null))
+            }
+        }
     }
 
     private fun showExternalDisplay(secondaryDisplay: Display?) {

@@ -73,6 +73,18 @@ class RomHeaderTest {
     }
 
     @Test
+    fun libraryScanOnlyReadsTheHeaderNeededForEachFile() {
+        val ds = dsHeader("ABCK").copyOf(RomHeader.HEADER_BYTES)
+        val header = RomHeader.readForName(ds.inputStream(), "fixture.nds")
+        assertEquals(0x160, header.size)
+        assertEquals(SystemType.DS, RomHeader.identify(header, "fixture.nds"))
+        val iso = ByteArray(RomHeader.HEADER_BYTES)
+        "CD001".toByteArray().copyInto(iso, 0x8001)
+        "PSP GAME".toByteArray().copyInto(iso, 0x8008)
+        assertEquals(SystemType.PSP, RomHeader.identify(RomHeader.readForName(iso.inputStream(), "game.ISO"), "game.ISO"))
+    }
+
+    @Test
     fun smallInvalidFilesAreRejected() {
         SystemType.entries.forEach { assertNull(RomHeader.identify(byteArrayOf(1, 2), "test." + it.name)) }
     }

@@ -15,7 +15,10 @@ internal class GameBoyCore @Inject constructor() : EmulatorCore {
     override val systems = setOf(SystemType.GB, SystemType.GBC, SystemType.GBA)
     override val supportsSaveImport = true
 
-    override fun launch(context: Context, game: LibraryGame) = Intent(context, GameBoyActivity::class.java).apply {
+    override fun layouts(context: Context, system: SystemType) =
+        Intent(context, GameBoyLayoutActivity::class.java).putExtra("type", system.name)
+
+    override suspend fun launch(context: Context, game: LibraryGame) = Intent(context, GameBoyActivity::class.java).apply {
         putExtra("name", game.name)
         putExtra("type", requireNotNull(game.type).name)
         putExtra("entry", game.entry)

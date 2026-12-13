@@ -54,7 +54,10 @@ class LibraryActivity : AppCompatActivity() {
     private var listFilter = GameFilter.ALL
     private var query = ""
     private var scanJob: Job? = null
+    private var launchJob: Job? = null
     private var resetGameScroll = false
+    private var returnGameId: String? = null
+    private var returnGameOffset = 0
     private var pendingSaveImport: LibraryGame? = null
     private var importingSave = false
     private var scanning = true
@@ -133,6 +136,8 @@ class LibraryActivity : AppCompatActivity() {
         val savedFilter = savedInstanceState?.getString("listFilter")
         listFilter = GameFilter.entries.firstOrNull { it.name == savedFilter || it.title == savedFilter } ?: GameFilter.ALL
         query = savedInstanceState?.getString("query").orEmpty()
+        returnGameId = savedInstanceState?.getString("returnGameId")
+        returnGameOffset = savedInstanceState?.getInt("returnGameOffset") ?: 0
 
         root = FrameLayout(this)
         ViewCompat.setOnApplyWindowInsetsListener(root) { view, insets ->
@@ -213,6 +218,7 @@ class LibraryActivity : AppCompatActivity() {
                     val newQuery = s.toString().trim()
                     if (query != newQuery) {
                         query = newQuery
+                        returnGameId = null
                         resetGameScroll = true
                         renderGames()
                     }
@@ -223,6 +229,7 @@ class LibraryActivity : AppCompatActivity() {
         filters = LibraryFilters(context) { filter ->
             if (listFilter != filter) {
                 listFilter = filter
+                returnGameId = null
                 resetGameScroll = true
                 renderGames()
             }
@@ -266,6 +273,8 @@ class LibraryActivity : AppCompatActivity() {
         outState.putBoolean("needsPlatform", needsPlatform)
         outState.putString("listFilter", listFilter.name)
         outState.putString("query", query)
+        outState.putString("returnGameId", returnGameId)
+        outState.putInt("returnGameOffset", returnGameOffset)
         pendingSaveImport?.let {
             outState.putString("saveUri", it.uri.toString())
             outState.putString("saveType", it.type?.name)
@@ -285,12 +294,12 @@ class LibraryActivity : AppCompatActivity() {
         super.onDestroy()
     }
 
-    private fun scan() {
+    private fun scan(recheckTypes: Boolean = false) {
         scanJob?.cancel()
         scanning = true
         render()
         scanJob = lifecycleScope.launch {
-            val result = scanner.scan()
+            val result = scanner.scan(recheckTypes)
             allGames = result.games
             scanWarning = result.warning
             scanning = false
@@ -302,6 +311,7 @@ class LibraryActivity : AppCompatActivity() {
         if (selectedSystem == system && needsPlatform == pending) return
         val previous = selectedSystem
         selectedSystem = system
+        returnGameId = null
         needsPlatform = pending
         listFilter = GameFilter.ALL
         query = ""
@@ -365,11 +375,18 @@ class LibraryActivity : AppCompatActivity() {
                 .sortedByDescending { preferences.getLong("recent:" + it.id, 0L) }
             GameFilter.ALL -> games
         }
+        val blockedReason = if (system == null) "기종 확인 필요" else cores[system]?.blockedReason(this)
         val items = games.map { game ->
-            GameListItem(game, preferences.getBoolean("favorite:" + game.id, false), launchBlockedReason(game))
+            GameListItem(game, preferences.getBoolean("favorite:" + game.id, false), blockedReason)
         }
         gameAdapter.submitList(items) {
-            if (resetGameScroll && items.isNotEmpty()) {
+            val returning = returnGameId
+            if (returning != null && !scanning) {
+                val index = gameAdapter.positionOf(returning)
+                if (index >= 0) (gameGrid.layoutManager as GridLayoutManager)
+                    .scrollToPositionWithOffset(index, returnGameOffset)
+                returnGameId = null
+            } else if (resetGameScroll && items.isNotEmpty()) {
                 gameGrid.scrollToPosition(0)
                 resetGameScroll = false
             }
@@ -385,6 +402,7 @@ class LibraryActivity : AppCompatActivity() {
     }
 
     private fun details(game: LibraryGame) {
+        if (launchJob?.isActive == true || importingSave) return
         val core = cores[game.type]
         val options = mutableListOf<Pair<String, () -> Unit>>()
         if (launchBlockedReason(game) == null) options += "실행" to { launch(game) }
@@ -422,17 +440,33 @@ class LibraryActivity : AppCompatActivity() {
             return
         }
         core.blockedReason(this)?.let { toast(it); return }
-        try {
-            val intent = core.launch(this, game).apply {
-                data = game.uri
-                addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+        if (launchJob?.isActive == true) {
+            toast("ROM을 확인하는 중입니다.")
+            return
+        }
+        launchJob = lifecycleScope.launch {
+            try {
+                val intent = core.launch(this@LibraryActivity, game).apply {
+                    data = game.uri
+                    addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                }
+                if (!lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED) ||
+                    selectedSystem != game.type) return@launch
+                startActivity(intent)
+                val layout = gameGrid.layoutManager as GridLayoutManager
+                layout.findViewByPosition(gameAdapter.positionOf(game.id))?.let { card ->
+                    returnGameId = game.id
+                    val topMargin = (card.layoutParams as RecyclerView.LayoutParams).topMargin
+                    returnGameOffset = layout.getDecoratedTop(card) - topMargin - gameGrid.paddingTop
+                }
+                preferences.edit().putLong("recent:" + game.id, System.currentTimeMillis()).apply()
+            } catch (_: android.content.ActivityNotFoundException) {
+                toast("코어를 열 수 없습니다.")
+            } catch (_: SecurityException) {
+                toast("파일 접근이 끊겼습니다. 폴더나 파일을 다시 선택하세요.")
+            } catch (error: java.io.IOException) {
+                toast(error.localizedMessage ?: "게임을 열 수 없습니다.")
             }
-            startActivity(intent)
-            preferences.edit().putLong("recent:" + game.id, System.currentTimeMillis()).apply()
-        } catch (_: android.content.ActivityNotFoundException) {
-            toast("코어를 열 수 없습니다.")
-        } catch (_: SecurityException) {
-            toast("파일 접근이 끊겼습니다. 폴더나 파일을 다시 선택하세요.")
         }
     }
 
@@ -467,6 +501,7 @@ class LibraryActivity : AppCompatActivity() {
                     }.setNegativeButton("취소", null).show()
             }
             R.id.play_dock_ds_settings -> openCoreScreen(SystemType.DS) { it.settings(this) }
+            R.id.play_dock_layouts -> chooseLayoutSystem()
             R.id.play_dock_ds_library -> openCoreScreen(SystemType.DS) { it.library(this) }
             R.id.play_dock_sources -> sources()
             R.id.play_dock_licenses -> licenses()
@@ -484,6 +519,15 @@ class LibraryActivity : AppCompatActivity() {
         val core = cores[system] ?: return
         val reason = core.blockedReason(this)
         if (reason != null) toast(reason) else screen(core)?.let(::startActivity)
+    }
+
+    private fun chooseLayoutSystem() {
+        val systems = cores.systems
+        fun open(system: SystemType) = openCoreScreen(system) { it.layouts(this, system) }
+        if (systems.size == 1) open(systems.single())
+        else AlertDialog.Builder(this).setTitle("게임 버튼·화면 배치")
+            .setItems(systems.map { it.title }.toTypedArray()) { _, index -> open(systems[index]) }
+            .setNegativeButton("닫기", null).show()
     }
 
     private fun licenses() {
@@ -514,7 +558,8 @@ class LibraryActivity : AppCompatActivity() {
                     .putStringSet("documents", documents - item).apply()
                 // Existing core configurations may share this persisted grant.
                 scan()
-            }.setNegativeButton("닫기", null).show()
+            }.setNeutralButton("파일 다시 확인") { _, _ -> scan(recheckTypes = true) }
+            .setNegativeButton("닫기", null).show()
     }
 
     private fun keepPermission(uri: Uri): Boolean = try {

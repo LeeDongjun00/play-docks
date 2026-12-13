@@ -806,6 +806,7 @@ extern "C" void Java_org_ppsspp_ppsspp_NativeApp_init
 	std::vector<const char *> args;
 	std::vector<std::string> temp;
 	args.push_back(app_name.c_str());
+	args.push_back("--pause-menu-exit");
 	if (!shortcut_param.empty()) {
 		EARLY_LOG("NativeInit shortcut param %s", shortcut_param.c_str());
 		parse_args(temp, shortcut_param);
@@ -1475,6 +1476,10 @@ extern "C" void JNICALL Java_org_ppsspp_ppsspp_NativeApp_sendMessageFromJava(JNI
 	} else if (msg == "exception") {
 		g_OSD.Show(OSDType::MESSAGE_ERROR, std::string("Java Exception"), prm, 10.0f);
 	} else if (msg == "shortcutParam") {
+		if (prm == "--touchlayout") {
+			NativeOpenTouchLayout();
+			return;
+		}
 		if (prm.empty()) {
 			WARN_LOG(Log::System, "shortcutParam empty");
 			return;
@@ -1488,7 +1493,10 @@ extern "C" void JNICALL Java_org_ppsspp_ppsspp_NativeApp_sendMessageFromJava(JNI
 			prm = UriDecode(prm.substr(7));
 			INFO_LOG(Log::IO, "Decoding '%s' to '%s'", param.c_str(), prm.c_str());
 		}
-		System_PostUIMessage(UIMessage::REQUEST_GAME_BOOT, StripQuotes(prm));
+		System_RunOnMainThread([path = std::string(StripQuotes(prm))] {
+			if (!g_Config.memStickDirectory.empty())
+				System_PostUIMessage(UIMessage::REQUEST_GAME_BOOT, path);
+		});
 	} else {
 		ERROR_LOG(Log::System, "Got unexpected message from Java, ignoring: %s / %s", msg.c_str(), prm.c_str());
 	}

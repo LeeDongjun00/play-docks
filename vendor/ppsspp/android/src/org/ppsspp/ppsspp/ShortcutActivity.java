@@ -151,7 +151,7 @@ public class ShortcutActivity extends Activity {
 			try {
 				// Fall back to the PPSSPP icon.
 				ShortcutIconResource iconResource = ShortcutIconResource.fromContext(this,
-						me.magnum.melonds.R.drawable.playdock_icon);
+						getApplicationInfo().icon);
 				responseIntent.putExtra(Intent.EXTRA_SHORTCUT_ICON_RESOURCE, iconResource);
 			} catch (Exception e) {
 				NativeApp.reportException(e, "Error assigning default icon");

@@ -54,11 +54,14 @@ class GameBoyActivity : AppCompatActivity() {
         const val RIGHT = 1 shl 7
     }
 
+    private lateinit var padLayout: GameBoyLayout
+    private lateinit var pad: GameBoyPad
     private lateinit var picture: Picture
     private lateinit var pauseButton: Button
     private lateinit var performance: TextView
     private val screenUpdate = AtomicBoolean(false)
     private val frame = IntArray(256 * 224 + 2)
+    private val displayFrame = IntArray(frame.size)
     private val stream = ShortArray(4096)
     @Volatile private var active = false
     @Volatile private var closed = false
@@ -87,9 +90,9 @@ class GameBoyActivity : AppCompatActivity() {
             val count = GameBoyNative.frame(held, frame, stream)
             if (count > 0) audio?.write(stream, 0, count, AudioTrack.WRITE_NON_BLOCKING)
             if (frame[0] > 0 && screenUpdate.compareAndSet(false, true)) {
-                val pixels = frame.copyOf(2 + frame[0] * frame[1])
+                frame.copyInto(displayFrame, endIndex = 2 + frame[0] * frame[1])
                 runOnUiThread {
-                    if (!isDestroyed) picture.setFrame(pixels)
+                    if (!isDestroyed) picture.setFrame(displayFrame)
                     screenUpdate.set(false)
                 }
             }
@@ -136,6 +139,10 @@ class GameBoyActivity : AppCompatActivity() {
         pauseButton = Button(this).apply { text = "일시정지"; setOnClickListener { togglePause() } }
         toolbar.addView(pauseButton)
         toolbar.addView(Button(this).apply { text = "저장 상태"; setOnClickListener { stateDialog() } })
+        toolbar.addView(Button(this).apply {
+            text = "버튼 배치"
+            setOnClickListener { startActivity(android.content.Intent(this@GameBoyActivity, GameBoyLayoutActivity::class.java).putExtra("type", type.name)) }
+        })
         performance = TextView(this).apply {
             setTextColor(0xffb7cdc9.toInt())
             gravity = Gravity.END or Gravity.CENTER_VERTICAL
@@ -145,9 +152,11 @@ class GameBoyActivity : AppCompatActivity() {
         toolbar.addView(performance, LinearLayout.LayoutParams(0, -2, 1f))
         root.addView(toolbar)
         val display = FrameLayout(this)
-        picture = Picture(this)
+        padLayout = GameBoyLayout(this, type)
+        picture = Picture(this, padLayout)
         display.addView(picture, FrameLayout.LayoutParams(-1, -1))
-        display.addView(Controls(this), FrameLayout.LayoutParams(-1, -1))
+        pad = GameBoyPad(this, padLayout, onKeys = ::updateTouch)
+        display.addView(pad, FrameLayout.LayoutParams(-1, -1))
         root.addView(display, LinearLayout.LayoutParams(-1, 0, 1f))
         setContentView(root)
         val entry = intent.getStringExtra("entry")
@@ -237,6 +246,7 @@ class GameBoyActivity : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
+        if (::pad.isInitialized) { padLayout.reload(); pad.invalidate(); picture.invalidate() }
         haptics = getSharedPreferences("playdock", MODE_PRIVATE).getInt("haptics", 35).coerceIn(0, 100)
         active = true
         worker.post { restartFrames() }
@@ -310,8 +320,8 @@ class GameBoyActivity : AppCompatActivity() {
             val key = when (event.keyCode) {
                 KeyEvent.KEYCODE_BUTTON_A -> 1 shl 8
                 KeyEvent.KEYCODE_BUTTON_B -> 1
-                KeyEvent.KEYCODE_BUTTON_L1 -> 1 shl 10
-                KeyEvent.KEYCODE_BUTTON_R1 -> 1 shl 11
+                KeyEvent.KEYCODE_BUTTON_L1 -> if (padLayout.system == SystemType.GBA) GameBoyPart.L.mask else 0
+                KeyEvent.KEYCODE_BUTTON_R1 -> if (padLayout.system == SystemType.GBA) GameBoyPart.R.mask else 0
                 KeyEvent.KEYCODE_BUTTON_SELECT -> 1 shl 2
                 KeyEvent.KEYCODE_BUTTON_START -> 1 shl 3
                 KeyEvent.KEYCODE_DPAD_UP -> UP
@@ -379,7 +389,7 @@ class GameBoyActivity : AppCompatActivity() {
 
     private fun dp(value: Int) = (value * resources.displayMetrics.density).toInt()
 
-    private class Picture(context: Context) : View(context) {
+    private class Picture(context: Context, private val layout: GameBoyLayout) : View(context) {
         private var bitmap: Bitmap? = null
         private val paint = Paint()
         private val destination = RectF()
@@ -395,68 +405,9 @@ class GameBoyActivity : AppCompatActivity() {
 
         override fun onDraw(canvas: Canvas) {
             val image = bitmap ?: return
-            val scale = minOf(width.toFloat() * 0.76f / image.width, height.toFloat() / image.height)
-            val horizontal = (width - image.width * scale) / 2
-            val vertical = (height - image.height * scale) / 2
-            destination.set(horizontal, vertical, width - horizontal, height - vertical)
+            layout.bounds(GameBoyPart.SCREEN, width, height, resources.displayMetrics.density, destination, image.width.toFloat() / image.height)
             canvas.drawBitmap(image, null, destination, paint)
         }
     }
 
-    private data class Control(val label: String, val x: Float, val y: Float, val mask: Int)
-
-    private inner class Controls(context: Context) : View(context) {
-        private val paint = Paint(Paint.ANTI_ALIAS_FLAG)
-        private val controls = listOf(
-            Control("A", .93f, .56f, 1 shl 8), Control("B", .83f, .72f, 1),
-            Control("L", .09f, .20f, 1 shl 10), Control("R", .91f, .20f, 1 shl 11),
-            Control("SE", .35f, .89f, 1 shl 2), Control("ST", .65f, .89f, 1 shl 3),
-        )
-        private val radius get() = minOf(dp(39).toFloat(), width * .065f, height * .12f)
-
-        override fun onDraw(canvas: Canvas) {
-            controls.forEach { circle(canvas, it.label, width * it.x, height * it.y, it.mask) }
-            val arm = radius * 1.25f
-            circle(canvas, "▲", width * .12f, height * .63f - arm, UP)
-            circle(canvas, "▼", width * .12f, height * .63f + arm, DOWN)
-            circle(canvas, "◀", width * .12f - arm, height * .63f, LEFT)
-            circle(canvas, "▶", width * .12f + arm, height * .63f, RIGHT)
-        }
-
-        private fun circle(canvas: Canvas, name: String, x: Float, y: Float, mask: Int) {
-            paint.color = if (touchKeys and mask == 0) 0xce30474a.toInt() else 0xef9ae7d7.toInt()
-            canvas.drawCircle(x, y, radius * .84f, paint)
-            paint.color = if (touchKeys and mask == 0) Color.WHITE else 0xff0d3330.toInt()
-            paint.textSize = radius * .55f
-            paint.textAlign = Paint.Align.CENTER
-            canvas.drawText(name, x, y - (paint.ascent() + paint.descent()) / 2, paint)
-        }
-
-        override fun onTouchEvent(event: MotionEvent): Boolean {
-            var mask = 0
-            if (event.actionMasked != MotionEvent.ACTION_CANCEL && event.actionMasked != MotionEvent.ACTION_UP) {
-                for (index in 0 until event.pointerCount) {
-                    if (event.actionMasked == MotionEvent.ACTION_POINTER_UP && index == event.actionIndex) continue
-                    val x = event.getX(index)
-                    val y = event.getY(index)
-                    controls.forEach {
-                        val dx = x - width * it.x
-                        val dy = y - height * it.y
-                        if (dx * dx + dy * dy < radius * radius) mask = mask or it.mask
-                    }
-                    val dx = x - width * .12f
-                    val dy = y - height * .63f
-                    if (kotlin.math.abs(dx) < radius * 2.25f && kotlin.math.abs(dy) < radius * 2.25f) {
-                        mask = mask or direction(dx, dy, radius * .45f)
-                    }
-                }
-            }
-            updateTouch(mask)
-            invalidate()
-            if (event.actionMasked == MotionEvent.ACTION_UP) performClick()
-            return true
-        }
-
-        override fun performClick(): Boolean { super.performClick(); return true }
-    }
 }

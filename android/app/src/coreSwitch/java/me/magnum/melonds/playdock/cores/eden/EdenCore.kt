@@ -21,10 +21,11 @@ internal class EdenCore @Inject constructor() : EmulatorCore {
     override val systems = setOf(SystemType.SWITCH)
     override val processSuffix = "eden"
 
-    override fun launch(context: Context, game: LibraryGame) =
+    override suspend fun launch(context: Context, game: LibraryGame) =
         Intent(context, EmulationActivity::class.java).setAction(Intent.ACTION_VIEW)
 
     override fun settings(context: Context) = Intent(context, MainActivity::class.java)
+    override fun layouts(context: Context, system: SystemType) = EmulationActivity.launchForOverlayEdit(context)
     override fun blockedReason(context: Context) = SwitchSupport.reason(context)
 
     override fun initializeProcess(application: Application) {

@@ -1,6 +1,7 @@
 package me.magnum.melonds.impl
 
 import android.graphics.Bitmap
+import android.content.Context
 import android.net.Uri
 import androidx.documentfile.provider.DocumentFile
 import me.magnum.melonds.common.uridelegates.UriHandler
@@ -9,10 +10,12 @@ import me.magnum.melonds.domain.model.SaveStateSlot
 import me.magnum.melonds.domain.repositories.SaveStatesRepository
 import me.magnum.melonds.domain.repositories.SettingsRepository
 import me.magnum.melonds.extensions.nameWithoutExtension
+import me.magnum.melonds.playdock.GameFiles
 import me.magnum.melonds.ui.emulator.exceptions.SaveSlotLoadException
 import java.util.*
 
 class FileSystemSaveStatesRepository(
+    private val context: Context,
     private val settingsRepository: SettingsRepository,
     private val saveStateScreenshotProvider: SaveStateScreenshotProvider,
     private val uriHandler: UriHandler
@@ -101,6 +104,7 @@ class FileSystemSaveStatesRepository(
     }
 
     private fun getRomFileNameWithoutExtension(rom: Rom): String? {
+        GameFiles.dsSlotName(context, rom.uri)?.let { return it }
         val romDocument = uriHandler.getUriDocument(rom.uri)
         return romDocument?.nameWithoutExtension
     }

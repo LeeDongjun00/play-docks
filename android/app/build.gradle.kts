@@ -12,10 +12,13 @@ plugins {
 }
 
 val coreProfile = providers.gradleProperty("playdock.core").orElse("all").get()
+val preview = providers.gradleProperty("playdock.preview").orNull == "true"
+require(!preview || coreProfile == "all") { "The preview package uses the integrated profile." }
+val packageProfile = if (preview) "preview" else coreProfile
 val coreSourceSets = linkedMapOf("nds" to "coreNds", "gameboy" to "coreGameBoy", "psp" to "corePsp", "switch" to "coreSwitch")
 val selectedCores = if (coreProfile == "all") coreSourceSets.keys else setOf(coreProfile)
 val buildsNativeFrontend = "nds" in selectedCores || "gameboy" in selectedCores
-if (coreProfile != "all") layout.buildDirectory.set(layout.projectDirectory.dir("build/core-$coreProfile"))
+if (packageProfile != "all") layout.buildDirectory.set(layout.projectDirectory.dir("build/core-$packageProfile"))
 
 android {
     signingConfigs {
@@ -36,11 +39,12 @@ android {
     if (buildsNativeFrontend) ndkVersion = AppConfig.ndkVersion
     defaultConfig {
         applicationId = "dev.playdock"
-        if (coreProfile != "all") {
-            applicationIdSuffix = ".$coreProfile"
-            versionNameSuffix = " ($coreProfile)"
+        if (packageProfile != "all") {
+            applicationIdSuffix = ".$packageProfile"
+            versionNameSuffix = " ($packageProfile)"
         }
-        manifestPlaceholders["playDockLabel"] = when (coreProfile) {
+        manifestPlaceholders["playDockLabel"] = when (packageProfile) {
+            "preview" -> "play-dock · 통합 테스트"
             "nds" -> "play-dock · DS Dev"
             "gameboy" -> "play-dock · Game Boy Dev"
             "psp" -> "play-dock · PSP Dev"
@@ -114,7 +118,7 @@ android {
             cmake {
                 path = file("CMakeLists.txt")
                 version = "3.22.1"
-                if (coreProfile != "all") buildStagingDirectory = file("../../.build/app-cmake/$coreProfile")
+                if (packageProfile != "all") buildStagingDirectory = file("../../.build/app-cmake/$packageProfile")
             }
         }
     }
